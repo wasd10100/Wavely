@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; worker-src blob:; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; worker-src blob:; connect-src 'self' https://api.github.com https://www.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>Wavely ｜ 音訊轉換與黑膠播放器</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236248ed'/%3E%3Cpath d='M6 14v5m5-10v14m5-18v21m5-16v11m5-8v4' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>:root{color-scheme:light;--bg:#f6f7fc;--paper:#fff;--ink:#202038;--grey:#62677e;--faint:#777c91;--soft:#f6f7fc;--line:#e1e3ef;--accent:#5940d7;--strong:#6245df;--tint:#efecff;--edge:#c5bafa;--good:#087256;--mint:#e0f6ed;--amber:#885315;--sand:#fff0d4;--red:#bd304d;--glow:#edeafe;--shadow:0 4px 16px #37345e05;--tip:#24223f;--tiptext:#fff}
@@ -748,6 +748,48 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
  #deck .loaders .btn{font-size:12px;padding-inline:3px}
 }
 
+/* Folder playlists */
+#deck .deckhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,290px) auto;column-gap:15px}
+#deck .deckhead>div:first-child{min-width:0}
+.shelfTools{display:flex;align-items:center;gap:5px;min-width:0;justify-content:flex-end}
+#shelfLink{min-width:0;padding-inline:13px}
+#shelfLink span{overflow:hidden;text-overflow:ellipsis}
+#shelfChoice{position:relative;flex:1;min-width:0}
+#shelfChoice .icon{color:var(--accent);position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+#shelfChoice .icon:last-child{left:auto;right:10px;width:15px}
+#shelfChoice #shelfSelect{width:100%;min-width:0;min-height:42px;text-overflow:ellipsis;padding:8px 30px 8px 39px;font-weight:600;color:var(--accent);border:1px solid var(--edge);border-radius:11px;background:var(--tint);appearance:none;-webkit-appearance:none}
+#shelfSelect option,#shelfSelect optgroup{color:var(--ink);background:var(--paper)}
+#shelfSelect option:disabled{color:var(--grey)}
+#shelfRefresh{height:40px;width:40px;color:var(--accent);flex:none}
+#shelfNotice{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--tint);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#shelfNotice:empty{display:none}
+@media(max-width:960px){
+ #deck .deckhead{grid-template-columns:minmax(0,1fr) minmax(197px,44%);gap:9px}
+ #deck .deckhead .loaders{grid-column:1/-1;justify-content:flex-end}
+}
+@media(max-width:760px){
+ #deck .deckhead .loaders{justify-content:flex-start}
+}
+@media(max-width:520px){
+ #deck .deckhead{grid-template-columns:minmax(0,1fr) minmax(0,57%);gap:10px 6px}
+ #deck .deckhead h1{font-size:21px}
+ #deck .deckhead #recordRoot{font-size:12px}
+ #shelfLink{padding-inline:8px;font-size:13px}
+ #shelfChoice #shelfSelect{padding:8px 22px 8px 9px}
+ #shelfChoice .icon:first-child{display:none}
+ #shelfChoice .icon:last-child{right:6px}
+ .shelfTools{gap:2px}
+}
+@media(any-pointer:coarse){
+ #shelfChoice #shelfSelect,#shelfLink,#shelfRefresh{min-height:44px}
+ #shelfRefresh{width:44px}
+ #shelfChoice #shelfSelect{font-size:16px}
+}
+@media(max-width:365px){
+ #deck .deckhead{grid-template-columns:minmax(0,1fr)}
+ .shelfTools,#shelfLink{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -904,6 +946,21 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 <main id="deck" hidden>
 <div class="deckhead row between">
   <div><h1>黑膠播放器</h1><p id="recordRoot">選擇本機音樂或連結 Google Drive 資料夾。</p></div>
+  <div class="shelfTools" id="shelfTools" role="group" aria-label="wavelyMusic 預設歌單">
+    <button type="button" class="btn secondary" id="shelfLink" title="選取 wavelyMusic 資料夾，將每個子資料夾當成一張歌單">
+      <svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span id="shelfAction">連結 wavelyMusic</span>
+    </button>
+    <div id="shelfChoice" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h14M3 10h9M3 15h5m9 3V9l4 1"/><ellipse cx="14" cy="18" rx="3" ry="2.5"/></svg>
+      <select id="shelfSelect" aria-label="切換 wavelyMusic 預設歌單"></select>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <button class="square" type="button" id="shelfRefresh" title="重新掃描 wavelyMusic" aria-label="重新掃描 wavelyMusic" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 0 0-14-4L3 9m0-5v5h5M4 14a8.2 8.2 0 0 0 14 4l3-3m0 5v-5h-5"/></svg>
+    </button>
+    <input id="shelfTree" type="file" webkitdirectory multiple hidden>
+  </div>
+
   <div class="loaders row">
     <div class="pair"><button class="btn secondary" id="recordFiles">選擇歌曲</button></div>
     <div class="pair"><button type="button" class="btn secondary" id="recordDrive" aria-haspopup="dialog" aria-controls="driveDialog"><svg class="icon" aria-hidden="true"><use href="#driveGlyph"/></svg>Google 資料夾</button></div>
@@ -912,6 +969,7 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
   <input type="file" multiple webkitdirectory hidden id="recordTree">
   <input type="file" multiple accept=".mp3,.flac,.ncm,.m4a" hidden id="recordInput">
 </div>
+<div id="shelfNotice" role="status" aria-live="polite"></div>
 <div class="decklayout">
 <section class="turntable panel">
   <div class="deckstrip">
@@ -972,7 +1030,7 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 </div></aside>
 </div>
 </main>
-<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.5</small></footer>
+<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.6</small></footer>
 <dialog id="paletteDialog" aria-labelledby="paletteTitle"><div class="dialoghead row between"><h2 id="paletteTitle">介面配色</h2><button class="square close" aria-label="關閉配色選單"><svg class="icon"><use href="#cross"/></svg></button></div><div class="dialogbody"><div class="schemeGrid" role="group" aria-label="配色方案"><button class="scheme" data-scheme="iris" aria-pressed="false"><span class="chips" style="--c1:#242039;--c2:#6245df;--c3:#baa9ff"></span>鳶尾紫<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="ocean" aria-pressed="false"><span class="chips" style="--c1:#12293f;--c2:#1463c4;--c3:#8dc7ff"></span>深海藍<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="pine" aria-pressed="false"><span class="chips" style="--c1:#102e29;--c2:#097059;--c3:#80ddbb"></span>松針綠<svg class="icon"><use href="#check"/></svg></button>
@@ -1042,11 +1100,12 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 <p>按播放鍵試聽，再按一次停止。轉換後顯示新舊大小，百分比以匯入的音樂檔大小計算，不含外層 ZIP。音訊大小還會受到封面與標籤影響。</p>
 <p>「儲存至資料夾」會請你選上層目錄，再建立新資料夾。瀏覽器若不支援，請改用「下載 ZIP」。保留子資料夾可沿用分類，取消則集中儲存。同名檔案會自動編號。</p>
 <p>網頁只能確認已送出下載要求，請在瀏覽器確認檔案已儲存。網頁關閉後不保存音樂或轉換結果。建議用新版桌面 Chrome 或 Edge 開啟下載的 HTML。</p></details>
-<details><summary>07　隱私、主題與操作提示</summary><p>程式不傳送音樂到外部伺服器。點頁首的彩色圓點開啟「介面配色」，可在六種配色之間切換，也可選擇淺色、深色或跟隨系統。程式只會嘗試在本機記住這些外觀偏好。資料夾選取對話框中若出現「上傳」，是瀏覽器提供本機檔案給此頁面讀取的提示。</p><p>請只處理有權轉換的音樂。鍵盤可用 Tab 移動到控制項，按 Enter 操作。按 Esc 可關閉說明或封面。啟用系統減少動態效果時，介面會停用動畫。</p></details>
+<details><summary>07　隱私、主題與操作提示</summary><p>程式不傳送音樂到外部伺服器。點頁首的彩色圓點開啟「介面配色」，可在六種配色之間切換，也可選擇淺色、深色或跟隨系統。程式在本機記住外觀偏好。直接開啟 HTML 時，選擇「連結 wavelyMusic」後，支援的瀏覽器也會記住此資料夾的讀取連結。可在歌單選單解除連結。資料夾選取對話框中若出現「上傳」，是瀏覽器提供本機檔案給此頁面讀取的提示。</p><p>請只處理有權轉換的音樂。鍵盤可用 Tab 移動到控制項，按 Enter 操作。按 Esc 可關閉說明或封面。啟用系統減少動態效果時，介面會停用動畫。</p></details>
 
 <details><summary>08　黑膠播放器與歌單</summary><p>按「播放器模式」→「指定資料夾」→ 點一首歌。程式會包含子資料夾，依檔名自然排序。可直接選擇多個檔案。若手機沒有資料夾選取功能，請改按「選擇歌曲」。歌單支援 NCM、FLAC、MP3 和未加密的 ALAC 編碼 M4A。播放前請先將 ZIP 解壓縮。</p>
 <p>由左到右依序為隨機播放、上一首、播放或暫停、下一首和循環。按循環可切換整份歌單循環、單曲循環及關閉。按時間軸可快轉。切回轉檔頁時，音樂會繼續播放，歌單及進度都會保留。關閉網頁後需要重新指定資料夾。</p>
 <p>加入歌單後會自動讀取曲名和歌手，缺少標籤時顯示原檔名。搜尋會隨讀取結果更新。播放歌曲時才會載入封面。滑鼠停在過長的歌名上可捲動查看完整文字。NCM、ALAC 需要時間解碼。手機若要求手勢授權，載入後再按一次播放。行動系統可能暫停背景播放，或限制音量調整。</p></details>
+<details><summary>如何使用 wavelyMusic 預設歌單？</summary><p>把 wavelyMusic 放在網頁旁邊，每個子資料夾就是一張歌單，例如 wavelyMusic/通勤/01.flac。更深層的歌曲會併入第一層歌單，直接放在根目錄的歌曲會另外列出。開啟後先選第一張有歌曲的歌單，按播放才會出聲。點播放器上方的下拉選單換歌單，按旁邊的重新整理圖示掃描異動。</p><p><b>GitHub Pages</b>　放入 index.html、wavelyMusic.json 和 wavelyMusic，使用預設 Jekyll 建置即可產生索引。標準 github.io 網址若沒有索引，程式會嘗試讀取公開儲存庫的檔案樹。發布到公開網站的歌曲可供訪客存取。</p><p><b>Windows 本機</b>　解壓縮後雙擊 Wavely.cmd，自動讀取旁邊的 wavelyMusic。播放時請保持啟動視窗開啟，關閉即可停止本機服務。</p><p><b>直接開啟 HTML</b>　按「連結 wavelyMusic」，選擇該資料夾或它的上一層。若瀏覽器保留權限，下次會自動讀取。若未保留，請按「開啟 wavelyMusic」再次允許。部分行動瀏覽器需每次重新選取。清空歌單只會移除目前清單，原始檔案不受影響。</p></details>
 <details><summary>如何連結 Google Drive 資料夾？</summary><p>按「Google 資料夾」，貼上 Google Drive 的資料夾分享連結。第一次請依視窗說明設定自己的 Google Drive API 金鑰，再按「載入歌單」。僅支援知道連結即可查看和下載的檔案，不會登入帳號或修改分享權限。若資料夾設為私人，請改從電腦上已同步的 Google Drive 選取本機資料夾。</p><p>載入會讀取資料夾和子資料夾清單，略過捷徑和不支援的檔案。預讀標籤會向 Google 請求部分音訊資料，若想節省流量可取消勾選，播放前會先顯示檔名。點歌後須等該曲下載完成。資料夾內容變動時請重新貼上連結。清空歌單或切換至本機歌單即可中止連線並移除金鑰。</p></details>
 <details><summary>轉檔時如何繼續聽音樂？</summary>
 <p>回到轉檔頁，左上方的迷你播放器會接手同一首歌。按上一首、播放或暫停、下一首即可控制歌單。拖曳下方的細滑桿可跳到其他位置。按喇叭調整音量，按封面或歌名可開啟完整播放器。若歌單是空的，按播放鍵即可直接選歌。</p>
@@ -3283,6 +3342,7 @@ function modeDeck(show){
   $('modeDeck').innerHTML=icon(show?'note':'play')+(show?'返回轉檔':'播放器模式');
   window.scrollTo(0,0);
   miniSync();clockSpin(discLive);refreshMeter();
+  if(show&&shelfState.deferred===records){shelfState.deferred=null;readingLabels=readPlaylistLabels(records)}
   if(show)revealCurrent();ensureIndex();
 }
 $('modeDeck').onclick=()=>modeDeck($('deck').hidden);
@@ -3314,6 +3374,7 @@ $('seek').oninput=()=>{
   if(Number.isFinite(turn.duration)){turn.currentTime=+$('seek').value;timeline();refreshMeter()}
 };
 function unloadRecord(){
+  shelfState.download?.abort();shelfState.download=null;
   driveSong?.abort();driveSong=null;
   resetDisc();
   turnId++;loadingRecord=false;currentBlob=trackMeta=tableNow=null;indexing=indexError=false;
@@ -3546,6 +3607,308 @@ $('driveForm').onsubmit=async e=>{
   }
 };
 
+// One immediate child of wavelyMusic per playlist. A path is always relative to that root.
+const shelfRoot='wavelyMusic',shelfPage=window.location?.href?new URL(window.location.href):null;
+const shelfOnline=!!shelfPage&&/^https?:$/.test(shelfPage.protocol);
+const shelfBase=shelfOnline?new URL('./wavelyMusic/',shelfPage):null;
+const shelfState={groups:[],source:null,active:null,revision:0,pending:null,reading:null,download:null,deferred:null};
+const shelfOrder=new Intl.Collator('zh-TW',{numeric:true,sensitivity:'base'});
+function shelfValid(path){
+  return typeof path==='string'&&path.split('/').every(p=>p&&!p.startsWith('.')&&p!=='__MACOSX'&&!/[\\\x00-\x1f]/.test(p));
+}
+function shelfGroups(items,folders=[]){
+  const map=new Map(),seen=new Set();
+  function group(key){
+    if(!map.has(key))map.set(key,{key,name:key||'wavelyMusic（根目錄）',songs:[]});
+    return map.get(key);
+  }
+  for(const dir of folders)if(shelfValid(dir))group(dir.split('/')[0]);
+  for(const item of items){
+    const path=item.path;
+    if(!shelfValid(path)||!audioPath(path)||seen.has(path))continue;
+    seen.add(path);
+    const names=path.split('/'),name=names[names.length-1];
+    const file=item.file||{name,size:Number(item.size)||0,localEntry:item.handle,albumURL:item.url};
+    group(names.length>1?names[0]:'').songs.push({file,path});
+  }
+  for(const value of map.values())value.songs.sort((a,b)=>shelfOrder.compare(a.path,b.path));
+  return [...map.values()].sort((a,b)=>a.key&&b.key?shelfOrder.compare(a.key,b.key):Number(!!b.key)-Number(!!a.key));
+}
+function shelfManifest(data){
+  const rows=Array.isArray(data)?data:data?.files;
+  if(!Array.isArray(rows))throw Error('歌單索引格式不正確。');
+  const items=[];
+  for(const row of rows){
+    const path=typeof row==='string'?row:row?.path;
+    if(!shelfValid(path)||!audioPath(path))continue;
+    const url=new URL(path.split('/').map(encodeURIComponent).join('/'),shelfBase);
+    if(url.origin===shelfBase.origin&&url.pathname.startsWith(shelfBase.pathname))
+      items.push({path,url:url.href,size:row?.size});
+  }
+  return shelfGroups(items,Array.isArray(data.folders)?data.folders:[]);
+}
+function shelfDeadline(signal,ms){
+  if(typeof AbortSignal!=='undefined'&&AbortSignal.timeout&&AbortSignal.any)
+    return AbortSignal.any([signal,AbortSignal.timeout(ms)]);
+  return signal;
+}
+async function shelfFetchJSON(url,signal){
+  const res=await fetch(url,{signal:shelfDeadline(signal,15000),cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+  if(res.status===404)return null;
+  if(res.status===403||res.status===429)throw Error('目前無法取得歌單，請稍後重試或使用網站的 wavelyMusic.json。');
+  if(!res.ok)throw Error('歌單索引讀取失敗（'+res.status+'）。');
+  return res.json();
+}
+async function shelfGithub(signal){
+  const match=shelfPage.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if(!match)return null;
+  const owner=match[1],parts=new URL('.',shelfPage).pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  const candidates=[];
+  if(parts.length&&/^[\w.-]+$/.test(parts[0])&&!/^\.{1,2}$/.test(parts[0]))candidates.push([parts[0],parts.slice(1)]);
+  candidates.push([shelfPage.hostname,parts]);
+  for(const [repo,dirs] of candidates){
+    const api='https://api.github.com/repos/'+owner+'/'+repo+'/git/trees/';
+    for(const ref of ['HEAD','gh-pages','main','master']){
+      const tree=await shelfFetchJSON(api+ref+'?recursive=1',signal);
+      if(!tree?.tree)continue;
+      if(tree.truncated)throw Error('儲存庫過大，請改用隨附的 wavelyMusic.json 建立歌單。');
+      for(const base of [dirs,['docs',...dirs]]){
+        const prefix=[...base,shelfRoot].join('/')+'/';
+        const entries=tree.tree.filter(item=>item.path?.startsWith(prefix));
+        if(!entries.length)continue;
+        const files=[],folders=[];
+        for(const entry of entries){
+          const path=entry.path.slice(prefix.length);
+          if(entry.type==='tree')folders.push(path);
+          if(entry.type==='blob'&&entry.mode!=='120000'&&audioPath(path))files.push({path,size:entry.size});
+        }
+        return shelfManifest({files,folders});
+      }
+      if(ref==='gh-pages')break;
+    }
+  }
+  return null;
+}
+async function shelfWeb(signal){
+  try{
+    const index=await shelfFetchJSON(new URL('wavelyMusic.json',shelfPage).href,signal);
+    if(index)return shelfManifest(index);
+  }catch(e){
+    if(signal.aborted||!shelfPage.hostname.endsWith('.github.io'))throw e;
+  }
+  const result=await shelfGithub(signal);
+  if(result)return result;
+  throw Error('找不到同層的 wavelyMusic 歌單。請確認資料夾名稱、網站發布位置和歌單索引。');
+}
+// Direct-open HTML can only revisit a folder explicitly selected by the user.
+function shelfStore(action,handle){
+  return new Promise((resolve,reject)=>{
+    if(!window.indexedDB)return reject(Error('無法記住資料夾'));
+    const req=window.indexedDB.open('wavely-albums',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('roots');
+    req.onerror=()=>reject(req.error);
+    req.onsuccess=()=>{
+      const db=req.result,tx=db.transaction('roots',action==='get'?'readonly':'readwrite');
+      const store=tx.objectStore('roots'),key=shelfPage.pathname;
+      const op=action==='get'?store.get(key):action==='save'?store.put(handle,key):store.delete(key);
+      tx.oncomplete=()=>{db.close();resolve(op.result)};
+      tx.onabort=()=>{db.close();reject(tx.error)};
+    };
+  });
+}
+async function shelfFromHandle(root,signal){
+  const items=[],folders=[],queue=[{dir:root,prefix:''}];
+  for(const {dir,prefix} of queue){
+    for await(const child of dir.values()){
+      if(signal.aborted)throw new DOMException('取消','AbortError');
+      const path=prefix+child.name;
+      if(!shelfValid(path))continue;
+      if(child.kind==='directory'){
+        if(!prefix)folders.push(child.name);
+        queue.push({dir:child,prefix:path+'/'});
+      }else if(audioPath(path))items.push({path,handle:child});
+    }
+  }
+  return shelfGroups(items,folders);
+}
+function shelfRelative(files,required){
+  if(!files.length)return null;
+  const rows=Array.from(files,file=>({file,path:file.webkitRelativePath||''}));
+  const first=rows[0].path.split('/')[0],root=first===shelfRoot?shelfRoot+'/':first+'/'+shelfRoot+'/';
+  const matches=rows.filter(i=>i.path.startsWith(root)).map(i=>({file:i.file,path:i.path.slice(root.length)}));
+  if(!matches.length){
+    if(required)shelfNotice('請選擇 wavelyMusic 或包含它的上一層資料夾。');
+    return null;
+  }
+  return shelfGroups(matches,matches.filter(i=>i.path.includes('/')).map(i=>i.path.split('/')[0]));
+}
+function shelfNotice(text){$('shelfNotice').textContent=text}
+function shelfSelected(){
+  const pos=shelfState.groups.findIndex(g=>g===shelfState.active);
+  $('shelfSelect').value=pos<0?'':String(pos);
+  $('shelfSelect').title=pos<0?'選擇預設歌單':shelfState.active.name;
+}
+function shelfRender(){
+  const state=shelfState,have=state.groups.length>0,busy=!!state.pending;
+  const options=document.createDocumentFragment();
+  function option(value,label,disabled=false){
+    const el=document.createElement('option');
+    el.value=value;el.textContent=label;el.disabled=disabled;options.append(el);
+  }
+  option('',busy?'讀取歌單中…':'選擇預設歌單',true);
+  state.groups.forEach((g,i)=>option(String(i),g.name+' · '+g.songs.length+' 首',!g.songs.length));
+  if(!shelfOnline){
+    option('browse','重新選取 wavelyMusic…');
+    option('unlink','解除資料夾連結');
+  }
+  $('shelfSelect').replaceChildren(options);
+  $('shelfSelect').disabled=busy;
+  $('shelfChoice').hidden=!have;
+  $('shelfLink').hidden=have;
+  $('shelfLink').disabled=busy;
+  $('shelfAction').textContent=busy?'讀取歌單中…':shelfOnline?'重新掃描歌單':state.source?.handle?'開啟 wavelyMusic':'連結 wavelyMusic';
+  $('shelfRefresh').hidden=!have;
+  $('shelfRefresh').disabled=busy;
+  $('shelfRefresh').title=state.source?.fallback?'重新選取 wavelyMusic':'重新掃描 wavelyMusic';
+  $('shelfRefresh').setAttribute('aria-label',$('shelfRefresh').title);
+  shelfSelected();
+}
+function useShelf(group){
+  if(!group?.songs.length)return;
+  shelfNotice('');
+  loadRecords(group.songs,null,group);
+}
+function shelfInstall(groups,source,revision,explicit=false){
+  const state=shelfState,old=state.active;
+  state.source=source;state.groups=groups;
+  const first=groups.find(g=>g.songs.length);
+  const same=old&&groups.find(g=>g.key===old.key&&g.songs.length);
+  state.active=null;
+  if(!first){
+    shelfNotice('wavelyMusic 內沒有可播放的歌曲。請將音樂放入子資料夾後重新掃描。');
+  }else if(revision===state.revision&&!driveListing&&(explicit||!records.length||old)){
+    if(!explicit&&old&&(loadingRecord||playURL)){
+      const unchanged=same&&same.songs.length===old.songs.length&&same.songs.every((x,i)=>x.path===old.songs[i].path);
+      if(unchanged)state.active=same;
+      else shelfNotice('歌單已更新，目前歌曲會繼續播放。從下拉選單切換到新歌單。');
+    }else useShelf(same||first);
+  }
+  shelfRender();
+}
+async function shelfScan(source,initial=false){
+  const state=shelfState,revision=state.revision;
+  const explicit=!initial&&!shelfOnline&&(!source||!state.groups.length);
+  state.pending?.abort();
+  const controller=state.pending=new AbortController();
+  const signal=controller.signal;
+  shelfNotice('');shelfRender();
+  try{
+    let groups;
+    if(shelfOnline)groups=await shelfWeb(signal);
+    else{
+      let root=source?.handle;
+      if(initial){
+        root=await shelfStore('get').catch(()=>null);
+        if(!root||root.name!==shelfRoot||signal.aborted)return;
+        state.source={handle:root};
+        if(await root.queryPermission({mode:'read'})!=='granted')return;
+      }else if(root){
+        if(await root.requestPermission({mode:'read'})!=='granted'){
+          state.source=null;
+          shelfNotice('未取得讀取權限。請重新選擇 wavelyMusic 資料夾。');
+          return;
+        }
+      }else{
+        root=await window.showDirectoryPicker({id:'wavely-music',mode:'read'});
+        if(root.name!==shelfRoot)root=await root.getDirectoryHandle(shelfRoot,{create:false});
+      }
+      if(signal.aborted)return;
+      source={handle:root};
+      groups=await shelfFromHandle(root,signal);
+    }
+    if(signal.aborted)return;
+    shelfInstall(groups,source,revision,explicit);
+    if(!shelfOnline&&!initial)await shelfStore('save',source.handle).catch(()=>{
+      if(!signal.aborted)shelfNotice('已載入歌單。這個瀏覽器無法記住資料夾，下次請重新選取。');
+    });
+  }catch(e){
+    if(signal.aborted||e.name==='AbortError')return;
+    if(!shelfOnline){
+      if(source?.handle||initial)state.source=null;
+      shelfNotice(e.name==='NotFoundError'?'找不到 wavelyMusic。請確認資料夾名稱或重新選取。':'請允許讀取 wavelyMusic，或使用「指定資料夾」選取。');
+    }else if(!initial||shelfPage.hostname.endsWith('.github.io')||shelfPage.hostname==='127.0.0.1')
+      shelfNotice(e instanceof TypeError||e.name==='TimeoutError'?'無法連線讀取預設歌單，仍可手動選擇音樂。':e instanceof SyntaxError?'請確認 wavelyMusic.json 已完成網站建置。':e.message);
+  }finally{if(controller===state.pending){state.pending=null;shelfRender()}}
+}
+function shelfChoose(source=null){
+  if(!shelfOnline&&!window.showDirectoryPicker){
+    if(!('webkitdirectory' in $('shelfTree')))return shelfNotice('瀏覽器不支援資料夾選取，請改用「選擇歌曲」。');
+    $('shelfTree').click();return;
+  }
+  return shelfScan(source);
+}
+function shelfFiles(files,required=false){
+  const groups=shelfRelative(files,required);
+  if(!groups)return false;
+  shelfState.pending?.abort();shelfState.pending=null;
+  shelfNotice('');shelfInstall(groups,{fallback:true},shelfState.revision,true);return true;
+}
+$('shelfTree').onchange=e=>{shelfFiles(e.target.files,true);e.target.value=''};
+$('shelfLink').onclick=$('shelfRefresh').onclick=()=>shelfChoose(shelfState.source);
+$('shelfSelect').onchange=async e=>{
+  const value=e.target.value;
+  if(value==='browse'){shelfSelected();return shelfChoose()}
+  if(value==='unlink'){
+    if(shelfState.active)loadRecords([]);
+    shelfState.source=null;shelfState.groups=[];shelfState.active=null;
+    shelfNotice('');shelfRender();await shelfStore('delete').catch(()=>{});return;
+  }
+  if(/^\d+$/.test(value))useShelf(shelfState.groups[Number(value)]);
+};
+// Fetch only tag blocks for the selected playlist. Never send playlist paths to a different site.
+async function shelfRead(file,signal,start,end){
+  const range=start!==undefined;
+  const res=await fetch(file.albumURL,{signal:shelfDeadline(signal,range?20000:300000),headers:range?{Range:'bytes='+start+'-'+(end-1)}:{},mode:'same-origin',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw Error('讀取歌曲失敗（'+res.status+'）。請重新掃描歌單。');
+  if(!range)return new File([await res.blob()],file.name);
+  if(res.status===206){
+    const match=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(res.headers.get('Content-Range')||'');
+    if(!match||Number(match[1])!==start)throw Error('無法預讀');
+    file.size=Number(match[3]);
+  }else{
+    const size=Number(res.headers.get('Content-Length'));
+    if(start||!size||size>196608){await res.body?.cancel();throw Error('不支援分段預讀')}
+    file.size=size;
+  }
+  return res.arrayBuffer();
+}
+async function shelfPreview(file,signal){
+  if(file.localEntry)return file.localEntry.getFile();
+  if(!file.albumURL)return file;
+  const blocks=[];
+  async function read(start,end){
+    if(blocks.length>=4||end-start>131072)throw Error('播放時讀取');
+    const bytes=await shelfRead(file,signal,start,end);
+    blocks.push({start,bytes});
+  }
+  await read(0,Math.min(32768,file.size||32768));
+  return {name:file.name,size:file.size,slice(start,end){
+    end=Math.min(end,file.size);
+    return {async arrayBuffer(){
+      const hit=blocks.find(b=>b.start<=start&&b.start+b.bytes.byteLength>=end);
+      if(hit)return hit.bytes.slice(start-hit.start,end-hit.start);
+      await read(start,Math.min(file.size,Math.max(end,start+16384)));
+      return blocks[blocks.length-1].bytes.slice(0,end-start);
+    }};
+  }};
+}
+async function shelfDownload(file){
+  if(file.localEntry)return file.localEntry.getFile();
+  const controller=shelfState.download=new AbortController();
+  try{return await shelfRead(file,controller.signal)}
+  finally{if(shelfState.download===controller)shelfState.download=null}
+}
+
 let readingLabels=Promise.resolve();
 function songText(tags,key){return (tags?.[key]||[]).join(' / ').replace(/\0/g,'').trim()}
 function updateLabels(row,tags){
@@ -3572,6 +3935,7 @@ function scheduleFilter(){
   setTimeout(()=>{filterPending=false;filterSongs()},60);
 }
 async function readPlaylistLabels(batch){
+  const signal=shelfState.reading.signal;
   let next=0;
   const current=()=>batch===records;
   async function consume(){
@@ -3579,7 +3943,7 @@ async function readPlaylistLabels(batch){
       const item=batch[next++];
       try{
         if(item.file.drive&&(!driveSession?.tags||item.playbackTags||item===records[atRecord]))continue;
-        const source=item.file.drive?drivePreview(item.file,driveSession):item.file;
+        const source=item.file.drive?drivePreview(item.file,driveSession):await shelfPreview(item.file,signal);
         const data=await detect(source,true,current);
         if(!current())return;
         if(!item.playbackTags)updateLabels(item,data.tags);
@@ -3601,11 +3965,14 @@ function filterSongs(){
   $('deckEmpty').textContent=records.length?'找不到符合的歌曲。':'指定資料夾或選擇歌曲後，歌單會出現在這裡。';
 }
 $('trackQuery').oninput=filterSongs;
-function loadRecords(inputs,session=null){
+function loadRecords(inputs,session=null,album=null){
   const picked=Array.from(inputs).map(x=>({file:x.file||x,path:x.path||x.webkitRelativePath||x.name})).filter(x=>audioPath(x.file.name)&&!/(^|\/)(__MACOSX\/|\._)/i.test(x.path)).sort((a,b)=>a.path.localeCompare(b.path,'zh-TW',{numeric:true}));
   if(!picked.length&&inputs.length){deckMessage('找不到支援的音樂，請選 NCM、FLAC、MP3 或 ALAC 的 M4A。');return false}
   if(driveListing){stopListing();$('driveDialog').close()}
   driveSession?.controller.abort();driveSession=session;
+  shelfState.reading?.abort();shelfState.reading=new AbortController();
+  shelfState.active=album;shelfState.revision++;shelfState.deferred=null;
+  shelfSelected();shelfNotice('');
   clearScrolls();unloadRecord();atRecord=-1;records=[];past=[];shuffleBag=[];cycleStarted=false;$('trackQuery').value='';
   const fragment=document.createDocumentFragment();
   for(const {file,path} of picked){
@@ -3620,16 +3987,17 @@ function loadRecords(inputs,session=null){
   }
   $('tracks').replaceChildren(fragment);$('tracks').scrollTop=0;filterSongs();
   const root=picked[0]?.path.split('/')||[];
-  $('recordRoot').textContent=records.length?(session?'Google Drive · ':'')+(root.length>1?root[0]:'本機音樂')+' · '+records.length+' 首':'選擇本機音樂或連結 Google Drive 資料夾。';
+  $('recordRoot').textContent=records.length?(session?'Google Drive · ':'')+(album?album.name:root.length>1?root[0]:'本機音樂')+' · '+records.length+' 首':'選擇本機音樂或連結 Google Drive 資料夾。';
   $('recordTitle').textContent=records.length?records[0].title.textContent:'尚未載入歌曲';
   $('recordArtist').textContent=records.length?'按播放開始，或點選歌單中的歌曲。':'NCM · FLAC · MP3 · ALAC';
   for(const id of ['prev','next','togglePlay','forget'])$(id).disabled=!records.length;
   deckMessage('');refreshMeter();
-  readingLabels=readPlaylistLabels(records);
+  if(album&&shelfOnline&&$('deck').hidden)shelfState.deferred=records;
+  else readingLabels=readPlaylistLabels(records);
 }
 for(const [button,picker] of [['recordFolder','recordTree'],['recordFiles','recordInput']]){
   $(button).onclick=()=>$(picker).click();
-  $(picker).onchange=e=>{if(e.target.files.length)loadRecords(e.target.files);e.target.value=''};
+  $(picker).onchange=e=>{if(e.target.files.length&&(picker!=='recordTree'||shelfOnline||!shelfFiles(e.target.files)))loadRecords(e.target.files);e.target.value=''};
 }
 if(!('webkitdirectory' in $('recordTree')))$('libraryPair').hidden=true;
 $('forget').onclick=()=>loadRecords([]);
@@ -3662,6 +4030,7 @@ async function playRecord(index,remember=true){
   $('recordTitle').textContent=item.title.textContent;$('recordArtist').textContent='讀取中…';deckMessage(file.drive?'正在從 Google Drive 載入歌曲…':'正在準備歌曲…');
   try{
     if(file.drive){file=await driveDownload(file);guard()}
+    else if(file.localEntry||file.albumURL){file=await shelfDownload(file);guard()}
     const input=await detect(file,false,()=>id===turnId,true);guard();
     if(input.frameTable)tableNow=input.frameTable;
     const m=summarize(input,file);
@@ -3846,6 +4215,7 @@ function plotCompact(){
   }
 }
 miniReady=true;miniSync();miniVolume();plotCompact();
+const shelfStarting=shelfPage?shelfScan(null,true):Promise.resolve();
 
 
 </script>
