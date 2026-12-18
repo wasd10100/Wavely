@@ -101,7 +101,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 .entry+.entry{border-top:1px solid var(--line)}
 .trackCheck{margin-top:24px;gap:1px}.cover{grid-row:1/3;grid-column:2;position:relative}
 .art{display:grid;place-items:center;position:relative;overflow:hidden;background:var(--tint);border-radius:12px;color:var(--accent);width:74px;height:74px}
-.art:disabled{opacity:1}.art .icon{width:28px;height:28px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.art:hover img{transform:scale(1.07)}.artHint{position:absolute;right:-7px;bottom:-6px;background:var(--paper);border-radius:50%;display:flex}
+.art:disabled{opacity:1}.art .icon{width:28px;height:28px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}.art:hover img{transform:scale(1.07)}
 .song{grid-column:3;min-width:0}.trackName{display:flex;gap:9px;align-items:center}
 .name,.artist{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.name{font-size:17px;letter-spacing:-.15px}
 .badge{font-size:11px;font-weight:700;background:var(--mint);color:var(--good);padding:3px 8px;border-radius:6px;flex:none}
@@ -164,7 +164,7 @@ h2{font-size:16px;gap:7px}em{font-size:12px;line-height:23px;padding:0 6px}.hero
 .selection{gap:2px;margin-top:6px}.selection .pair{gap:2px}.selection .row{flex-wrap:wrap;gap:4px 10px}.selection button,.selection label,.muted{font-size:13px}.selection .hint{width:22px}.selection>.pair{margin-left:0}
 .toolsrow{padding:12px;gap:8px 6px;grid-template-columns:1fr 1fr}.toolsrow select{font-size:13px;min-width:0;padding:7px 5px;width:100%}.toolsrow .pair{gap:3px}.toolsrow .square{width:25px;flex:none}.toolsrow>.pair:last-child{grid-column:1/-1}.toolsrow .plain{padding:0}#names{padding:14px}.nameOptions{gap:9px}.tokens{gap:5px}
 .entry{padding:15px 12px;grid-template-columns:22px 51px minmax(0,1fr);column-gap:10px}
-.trackCheck{grid-row:1/3;flex-direction:column;margin:3px 0 0;gap:4px}.cover{grid-column:2;grid-row:1/3}.art{width:51px;height:51px}.artHint{right:-5px}
+.trackCheck{grid-row:1/3;flex-direction:column;margin:3px 0 0;gap:4px}.cover{grid-column:2;grid-row:1/3}.art{width:51px;height:51px}
 .song{display:contents}.trackName{grid-column:3;flex-wrap:wrap;gap:3px 7px}.name{font-size:15px}.badge{font-size:10px;padding:2px 6px}.artist{grid-column:3;grid-row:2;font-size:13px}.detail{grid-row:3;grid-column:1/-1;font-size:12px;margin-top:9px}
 .flags{grid-column:1/-1;grid-row:4;justify-self:end}.flags .square{width:25px}.infoLine{grid-column:1/-1;grid-row:4;margin-top:5px;pointer-events:none}.infoLine details,.infoLine .hint{pointer-events:auto}.infoLine summary{max-width:76px}.infoLine details{pointer-events:none}.infoLine summary,.infoLine dl{pointer-events:auto}
 .infoLine dl{margin-top:12px}dl{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;padding:11px}
@@ -235,9 +235,11 @@ input[type=range]:not([type=checkbox]){border:none;padding:0;margin:0;accent-col
 .discbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;position:relative}
 .discbtn:hover,.discbtn[aria-pressed=true]{background:var(--tint);color:var(--accent)}
 .discbtn .icon{width:21px;height:21px}
-#togglePlay{background:var(--strong);color:white;width:56px;height:56px;box-shadow:0 4px 13px #6643dd40}
+#togglePlay{background:var(--strong);color:white;width:56px;height:56px;box-shadow:0 4px 13px #14152626;box-shadow:0 4px 13px color-mix(in srgb,var(--strong) 25%,transparent)}
 #togglePlay .icon{width:24px;height:24px}
-#repeatOne{position:absolute;font-size:11px;top:10px}
+#repeat .icon,#shuffle .icon{width:23px;height:23px}
+.transport .discbtn[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--edge)}
+@media(hover:none){.transport .discbtn[aria-pressed=false]:hover{background:transparent;color:inherit}}
 .transport>.hint{position:absolute;right:0}
 .fine{margin-top:13px}.fine label{white-space:nowrap}
 #gain{width:clamp(60px,12vw,125px)}
@@ -612,6 +614,104 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 }
 @media(max-width:354px){#mini .miniControls button{width:33px}#mini #miniPlay{width:38px;height:38px}}
 
+/* Text on floating panels always uses the inverse of this palette's surface. */
+#tooltip,#snack{background:var(--ink);color:var(--paper);border:1px solid var(--line);box-shadow:0 5px 22px #090d2521}
+#tooltip strong{color:inherit}
+dialog,dialog summary,dialog b,.dialoghead,.dialogfoot,.infoLine dd,#meters h3{color:var(--ink)}
+dialog p,dialog dt,.infoLine dt,#meters #streamMeta,#meters #probe{color:var(--grey)}
+dialog dd,dialog pre,dialog code,.infoLine dl{color:var(--ink)}
+dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true]{color:var(--accent)}
+#stats:hover,.infoLine summary:hover{color:var(--ink)}
+#deck .deckhead{padding:12px 0}
+#deck .deckhead h1{font-size:26px;line-height:1.22}
+#deck .deckhead p{margin-top:2px}
+#deck .deckstrip{padding-block:3px}
+#deck .plinth{aspect-ratio:2.04}
+#deck .mechanism{height:100%;aspect-ratio:1.72;position:absolute;left:50%;top:0;transform:translateX(-50%)}
+#deck .now{padding-block:10px}
+#deck .now h2{font-size:19px}
+#deck .timeline{margin:1px 0}
+#deck .fine{margin-top:3px}
+#deck .deckcode{font-size:10px;color:#efeef7;bottom:7.5%;right:5%}
+#deck #meters{padding:12px;gap:6px}
+#deck .railStack{gap:10px}
+#deck #fftNote:not([hidden]){display:block;color:var(--grey)}
+#deck #meters #spectrum{min-height:94px}
+#deck #tracks [role=listitem],#deck .songbtn>span:nth-child(2),.trackName,.trackName .name,#recordTitle,#recordArtist,#recordRoot{min-width:0;max-width:100%}
+#deck .songbtn strong,#deck .songbtn small{width:100%}
+#deck .songbtn strong{color:var(--ink);font-size:14px;line-height:1.5}
+#deck .songbtn[aria-current=true] strong{color:var(--accent)}
+#deck .songbtn small{color:var(--grey)}
+#deck .songbtn[aria-current=true] small{color:var(--ink)}
+#recordRoot{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#miniFFT{cursor:default;touch-action:auto}
+#miniProbe{font-size:12px;font-weight:650;letter-spacing:0;color:var(--accent);font-variant-numeric:tabular-nums}
+#mini:not(.loaded) #miniProbe{color:var(--grey);font-weight:400}
+#mini #miniTitle{cursor:pointer}
+.readingLine,.songbtn .readingLine,#mini #miniTitle.readingLine,#recordTitle.readingLine,#recordArtist.readingLine,#recordRoot.readingLine{overflow:hidden;white-space:nowrap;text-overflow:clip!important}
+.rollingText{display:inline-block;width:max-content;max-width:none;white-space:nowrap;pointer-events:none;vertical-align:top;will-change:transform}
+.infoLine summary{min-height:24px}
+#deck #speed{min-width:62px}
+#deck .loaders .pair,.pickers .pair{gap:4px}
+#deck .loaders{gap:10px}
+#deck #recordArtist,#recordTitle{overflow:hidden}
+#deck .playlist h2{letter-spacing:.2px}
+#deck #meters #streamMeta{font-variant-numeric:tabular-nums}
+#deck .arm{pointer-events:none}
+#deck .platter{touch-action:pan-y}
+#deck .platter[aria-disabled=false]{touch-action:none}
+#deck .platter[aria-disabled=true]{cursor:default}
+#deck .turntable .fine .pair{gap:8px}
+@media(max-width:980px){
+ #deck .deckhead h1{font-size:24px}
+ #deck .plinth{aspect-ratio:1.97}
+ #deck #meters{padding:9px;gap:4px}
+ #deck .songbtn{min-height:51px;padding:7px 5px}
+ #deck .playlist{gap:6px}
+ #deck #meters #bps{font-size:14px}
+ #meters #closeStats{width:28px;height:28px}
+ #trackQuery{min-width:0}
+}
+@media(min-width:621px) and (max-width:800px){
+ #deck .deckhead{padding:10px 0}
+ #deck #meters{flex-basis:51%}
+ #deck .playlist{padding:7px}
+ #deck .playlist h2{font-size:14px}
+ #deck #forget{font-size:12px;min-height:28px;padding:2px 0}
+ #deck .playlist>.row{gap:2px}
+ #deck #meters #spectrum{min-height:80px}
+ #deck #meters #streamMeta{font-size:11px}
+ #deck .railStack{gap:7px}
+ #meters #probe{font-size:10px}
+ #meters>.row{flex-wrap:wrap;gap:2px 4px}
+ #meters h3{white-space:nowrap}
+}
+@media(max-width:620px){
+ #deck .plinth{aspect-ratio:1.9}
+ #deck .deckhead{padding:10px 0}
+ #deck .deckhead h1{font-size:22px}
+ #deck .turntable .now{padding:10px 12px}
+ #deck .deckstrip{gap:10px}
+ #deck #meters{gap:7px;padding:12px}
+ #deck #meters #spectrum{height:154px}
+ #deck .turntable .now h2{font-size:17px}
+ #deck .deckcode{font-size:8px}
+ #deck .turntable .fine .pair{gap:5px}
+ #deck .playlist{padding:12px}
+}
+@media(max-width:510px){
+ #miniProbe{width:76px}
+}
+@media(any-pointer:coarse){
+ #deck .songbtn{min-height:54px}
+ .infoLine summary{min-height:32px;display:flex;align-items:center}
+ .infoLine summary::before{content:"▸";margin-right:5px}
+ .infoLine details[open] summary::before{content:"▾"}
+}
+@media(prefers-reduced-motion:reduce){
+ .songbtn:hover strong,.songbtn:focus-visible strong,#recordTitle:hover,#recordArtist:hover,.trackName:hover .name,.artist:hover{white-space:normal;overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 <body>
@@ -631,7 +731,7 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 <section id="mini" aria-label="迷你播放器">
   <button id="miniCover" aria-label="開啟黑膠播放器" title="開啟黑膠播放器"><svg class="icon"><use href="#note"/></svg><img hidden id="miniArt" alt=""></button>
   <div class="miniTrack">
-    <button id="miniTitle" title="開啟播放器">Wavely</button>
+    <button id="miniTitle" aria-label="開啟黑膠播放器">Wavely</button>
     <div class="miniClock" id="miniClock">選擇歌曲</div>
   </div>
   <div class="miniControls">
@@ -640,8 +740,8 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
     <button id="miniNext" aria-label="下一首" title="下一首" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/></svg></button>
   </div>
   <div class="miniChart">
-    <canvas id="miniFFT" aria-label="即時頻譜，由低頻至高頻。顯示最強頻率，移動游標或觸碰查看各頻段。" title="即時頻譜 · 觸碰或移動游標查看頻段峰值"></canvas>
-    <span id="miniProbe">即時頻譜</span>
+    <canvas id="miniFFT" aria-label="音樂即時頻譜，從低頻至高頻"></canvas>
+    <span id="miniProbe" aria-label="即時碼率">— kbps</span>
   </div>
   <div id="miniVolumeBox">
     <button id="miniSound" title="音量" aria-label="音量" aria-expanded="false" aria-controls="miniPopup"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="speakerWaves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
@@ -652,13 +752,13 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 </section>
 
 <div class="row topnav">
-<div class="pair"><button id="colors" aria-label="選擇介面配色" aria-haspopup="dialog" aria-controls="paletteDialog"><i aria-hidden="true"></i><span>配色</span></button><button type="button" class="hint" data-hint="palette" aria-label="介面配色的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button><div class="switch row" id="theme" role="group" aria-label="外觀模式">
+<div class="pair"><button id="colors" aria-label="選擇介面配色" aria-haspopup="dialog" aria-controls="paletteDialog"><i aria-hidden="true"></i><span>配色</span></button><div class="switch row" id="theme" role="group" aria-label="外觀模式">
 <button data-theme="auto" aria-label="跟隨系統" title="跟隨系統" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button>
 <button data-theme="light" aria-label="淺色" title="淺色"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
 <button data-theme="dark" aria-label="深色" title="深色"><svg class="icon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 8.9 8.9 0 1 0 20.5 14Z"/></svg></button>
-</div><button type="button" class="hint" data-hint="theme" aria-label="外觀的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button class="guide row" id="modeDeck" aria-pressed="false"><svg class="icon"><use href="#play"/></svg>播放器模式</button><button type="button" class="hint" data-hint="mode" aria-label="播放器模式的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button class="guide row" id="guide"><svg class="icon"><use href="#help"/></svg>詳細使用說明</button><button type="button" class="hint" data-hint="guide" aria-label="詳細使用說明的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+</div></div>
+<div class="pair"><button class="guide row" id="modeDeck" aria-pressed="false"><svg class="icon"><use href="#play"/></svg>播放器模式</button></div>
+<div class="pair"><button class="guide row" id="guide"><svg class="icon"><use href="#help"/></svg>詳細使用說明</button></div>
 </div></nav></header>
 <main id="converter">
 <section class="hero row between">
@@ -670,9 +770,9 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 <div class="row between"><h2><em>01</em>輸出設定</h2><span class="muted">新加入歌曲的預設格式</span></div>
 <div id="presets" role="group" aria-label="預設輸出格式">
 <div class="formatPair"><button data-format="flac" aria-pressed="true"><i></i>FLAC <small>無損</small></button><button type="button" class="hint" data-hint="flac" aria-label="FLAC的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="formatPair"><button data-format="320"><i></i>MP3 <small>320 kbps</small></button><button type="button" class="hint" data-hint="br320" aria-label="MP3 320 kbps的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="formatPair"><button data-format="256"><i></i>MP3 <small>256 kbps</small></button><button type="button" class="hint" data-hint="br256" aria-label="MP3 256 kbps的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="formatPair"><button data-format="128"><i></i>MP3 <small>128 kbps</small></button><button type="button" class="hint" data-hint="br128" aria-label="MP3 128 kbps的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="formatPair"><button data-format="320"><i></i>MP3 <small>320 kbps</small></button></div>
+<div class="formatPair"><button data-format="256"><i></i>MP3 <small>256 kbps</small></button></div>
+<div class="formatPair"><button data-format="128"><i></i>MP3 <small>128 kbps</small></button></div>
 <div class="formatPair customrate"><button data-format="custom" aria-pressed="false"><i></i>自訂 MP3 <small>固定位元率</small></button>
 <select aria-label="自訂 MP3 碼率" id="customRate"><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="224">224 kbps</option><option value="192" selected>192 kbps</option><option value="160">160 kbps</option><option value="128">128 kbps</option><option value="112">112 kbps</option><option value="96">96 kbps</option><option value="80">80 kbps</option><option value="64">64 kbps</option><option value="56">56 kbps</option><option value="48">48 kbps</option><option value="40">40 kbps</option><option value="32">32 kbps</option></select><button type="button" class="hint" data-hint="custom" aria-label="自訂 MP3的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
 </div>
@@ -684,7 +784,7 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 </div>
 </section>
 <section class="drop" id="drop">
-<h2><em>02</em>加入音樂 <button type="button" class="hint" data-hint="drop" aria-label="拖曳匯入的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></h2>
+<h2><em>02</em>加入音樂 </h2>
 <svg class="files" viewBox="0 0 116 92" aria-hidden="true">
 <defs><linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#9878ff"/><stop offset="1" stop-color="#583ce3"/></linearGradient></defs>
 <ellipse cx="58" cy="84" rx="35" ry="4.7" fill="#dcd7ff"/>
@@ -694,8 +794,8 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 </svg>
 <h3>拖入音樂、資料夾或 ZIP</h3><p>NCM、FLAC、MP3、M4A（ALAC）</p>
 <div class="row pickers">
-<div class="pair"><button id="choose" class="btn"><svg class="icon"><use href="#note"/></svg>選擇檔案</button><button type="button" class="hint" data-hint="file" aria-label="選擇檔案的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button id="pickFolder" class="btn secondary"><svg class="icon"><use href="#folder"/></svg>資料夾</button><button type="button" class="hint" data-hint="folder" aria-label="匯入資料夾的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair"><button id="choose" class="btn"><svg class="icon"><use href="#note"/></svg>選擇檔案</button></div>
+<div class="pair"><button id="pickFolder" class="btn secondary"><svg class="icon"><use href="#folder"/></svg>資料夾</button></div>
 <div class="pair"><button id="pickZip" class="btn secondary">ZIP</button><button type="button" class="hint" data-hint="zip" aria-label="匯入 ZIP的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
 </div>
 <input id="input" type="file" accept=".ncm,.flac,.mp3,.m4a,.zip" multiple hidden>
@@ -708,19 +808,19 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 <p class="notice" id="imports" role="status" hidden></p>
 <section id="queue" aria-label="轉換清單">
 <div class="dock">
-<div class="row between toolbar"><h2><em>03</em>轉換清單 <b id="count">0</b><button type="button" class="hint" data-hint="queue" aria-label="轉換清單的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></h2>
+<div class="row between toolbar"><h2><em>03</em>轉換清單 <b id="count">0</b></h2>
 <div class="row dockActions" id="mainActions" hidden>
-<div class="pair" id="clearPair"><button class="plain" id="clear"><svg class="icon"><use href="#trash"/></svg>清空</button><button type="button" class="hint" data-hint="clear" aria-label="清空清單的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair" id="retryPair" hidden><button class="plain" id="retry">重試失敗</button><button type="button" class="hint" data-hint="retry" aria-label="重試失敗的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair" id="cancelPair" hidden><button class="btn secondary" id="cancel">停止全部</button><button type="button" class="hint" data-hint="cancel" aria-label="停止全部的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair" id="clearPair"><button class="plain" id="clear"><svg class="icon"><use href="#trash"/></svg>清空</button></div>
+<div class="pair" id="retryPair" hidden><button class="plain" id="retry">重試失敗</button></div>
+<div class="pair" id="cancelPair" hidden><button class="btn secondary" id="cancel">停止全部</button></div>
 <div class="pair" id="startPair"><button class="btn" id="start">開始轉換</button><button type="button" class="hint" data-hint="start" aria-label="開始轉換的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair" id="jumpPair" hidden><button class="btn" id="jump"><svg class="icon"><use href="#download"/></svg>前往下載</button><button type="button" class="hint" data-hint="jump" aria-label="前往下載的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair" id="jumpPair" hidden><button class="btn" id="jump"><svg class="icon"><use href="#download"/></svg>前往下載</button></div>
 </div></div>
 <div id="overall" hidden><div class="row between"><span id="progressText"></span><strong id="pct"></strong></div><progress id="total" max="100" value="0" aria-label="整體轉換進度"></progress></div>
 <div class="row between selection" id="selection" hidden>
 <div class="row">
 <div class="pair"><label class="check"><input id="checkAll" type="checkbox">全選</label><button type="button" class="hint" data-hint="select" aria-label="全選的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button class="plain" id="inverse">反選</button><button type="button" class="hint" data-hint="inverse" aria-label="反選的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair"><button class="plain" id="inverse">反選</button></div>
 <span class="muted" id="selectionCount"></span>
 </div>
 <div class="pair"><button class="plain" id="apply">套用預設至勾選歌曲</button><button type="button" class="hint" data-hint="apply" aria-label="套用預設的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
@@ -731,16 +831,16 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 <strong>尚未加入歌曲</strong><p>加入後即可預覽封面、曲目資訊與音訊規格。</p></div>
 <div id="tools" hidden>
 <div class="toolsrow">
-<div class="pair searchbox"><input type="search" id="search" placeholder="搜尋歌名、歌手、專輯或檔名" aria-label="搜尋歌曲"><button type="button" class="hint" data-hint="search" aria-label="搜尋的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><select id="filter" aria-label="篩選歌曲"><option value="">全部狀態</option><option value="selected">已勾選</option><option value="ready">待轉換</option><option value="working">處理中</option><option value="done">已完成</option><option value="failed">失敗</option><option value="cancelled">已取消</option></select><button type="button" class="hint" data-hint="filter" aria-label="篩選的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><select id="sort" aria-label="排序方式"><option value="original">加入順序</option><option value="title">歌名</option><option value="size">檔案大小</option><option value="format">來源格式</option><option value="state">轉換狀態</option></select><button class="square" id="direction" aria-label="反轉排序" title="反轉排序">↑</button><button type="button" class="hint" data-hint="sort" aria-label="排序的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button class="plain" id="nameToggle" aria-expanded="false" aria-controls="names">批次命名 <span>⌄</span></button><button type="button" class="hint" data-hint="names" aria-label="批次命名的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair searchbox"><input type="search" id="search" placeholder="搜尋歌名、歌手、專輯或檔名" aria-label="搜尋歌曲"></div>
+<div class="pair"><select id="filter" aria-label="篩選歌曲"><option value="">全部狀態</option><option value="selected">已勾選</option><option value="ready">待轉換</option><option value="working">處理中</option><option value="done">已完成</option><option value="failed">失敗</option><option value="cancelled">已取消</option></select></div>
+<div class="pair"><select id="sort" aria-label="排序方式"><option value="original">加入順序</option><option value="title">歌名</option><option value="size">檔案大小</option><option value="format">來源格式</option><option value="state">轉換狀態</option></select><button class="square" id="direction" aria-label="反轉排序" title="反轉排序">↑</button></div>
+<div class="pair"><button class="plain" id="nameToggle" aria-expanded="false" aria-controls="names">批次命名 <span>⌄</span></button></div>
 </div>
 <section id="names" hidden>
 <div class="row nameOptions">
 <div class="pair"><label for="pattern">命名方式</label><select id="pattern"><option value="original">原始檔名</option><option value="artist">歌手 - 歌名</option><option value="track">曲序 - 歌名</option><option value="title">歌名</option><option value="custom">自訂模板</option></select><button type="button" class="hint" data-hint="pattern" aria-label="命名方式的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
 <div class="pair"><label class="check"><input type="checkbox" id="keep" checked>保留手動修改</label><button type="button" class="hint" data-hint="keep" aria-label="保留手動修改的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-<div class="pair"><button id="rename" class="btn secondary">套用至已勾選</button><button type="button" class="hint" data-hint="rename" aria-label="套用檔名的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+<div class="pair"><button id="rename" class="btn secondary">套用至已勾選</button></div>
 </div>
 <div id="customBox" hidden>
 <div class="pair"><input type="text" id="template" aria-label="檔名模板" maxlength="240" value="[{artist}] {title}"><button type="button" class="hint" data-hint="template" aria-label="自訂模板的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
@@ -748,15 +848,15 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 </div>
 <p id="sample" aria-live="polite"></p></section>
 </div>
-<div id="list"></div><p id="noMatch" hidden>沒有符合條件的歌曲。<button id="resetSearch" class="plain">清除篩選</button><button type="button" class="hint" data-hint="reset" aria-label="清除篩選的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></p>
+<div id="list"></div><p id="noMatch" hidden>沒有符合條件的歌曲。<button id="resetSearch" class="plain">清除篩選</button></p>
 </div>
 <p id="tip" role="status"></p>
 </section>
 <section class="panel export" id="export" hidden>
-<div class="row between exporttitle"><h2><em>04</em>儲存結果 <button type="button" class="hint" data-hint="output" aria-label="儲存結果的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></h2><div class="pair"><button class="plain" id="selectDone">勾選全部已完成</button><button type="button" class="hint" data-hint="selectDone" aria-label="勾選全部已完成的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div></div>
+<div class="row between exporttitle"><h2><em>04</em>儲存結果 </h2><div class="pair"><button class="plain" id="selectDone">勾選全部已完成</button></div></div>
 <div id="summary"></div><p id="batchInfo"></p>
 <div class="exportbody">
-<div class="bundle"><div class="pair"><label for="batchName">資料夾或 ZIP 名稱</label><button type="button" class="hint" data-hint="batch" aria-label="批次名稱的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div><input id="batchName" placeholder="Wavely" maxlength="115" spellcheck="false"></div>
+<div class="bundle"><div class="pair"><label for="batchName">資料夾或 ZIP 名稱</label></div><input id="batchName" placeholder="Wavely" maxlength="115" spellcheck="false"></div>
 <div class="pair"><label class="check"><input type="checkbox" id="preserve" checked>保留子資料夾</label><button type="button" class="hint" data-hint="preserve" aria-label="保留子資料夾的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
 <div class="row exportbtn"><div class="pair" id="savePair"><button id="saveFolder" class="btn secondary" disabled><svg class="icon"><use href="#folder"/></svg>儲存至資料夾</button><button type="button" class="hint" data-hint="save" aria-label="儲存至資料夾的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
 <div class="pair"><button id="all" class="btn" disabled><svg class="icon"><use href="#download"/></svg>下載 ZIP</button><button type="button" class="hint" data-hint="pack" aria-label="下載 ZIP的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div></div>
@@ -768,8 +868,8 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 <div class="deckhead row between">
   <div><h1>黑膠播放器</h1><p id="recordRoot">選擇音樂資料夾，建立本機歌單。</p></div>
   <div class="loaders row">
-    <div class="pair"><button class="btn secondary" id="recordFiles">選擇歌曲</button><button type="button" class="hint" data-hint="songs" aria-label="選擇歌曲的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
-    <div class="pair" id="libraryPair"><button class="btn" id="recordFolder"><svg class="icon"><use href="#folder"/></svg>指定資料夾</button><button type="button" class="hint" data-hint="library" aria-label="指定資料夾的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+    <div class="pair"><button class="btn secondary" id="recordFiles">選擇歌曲</button></div>
+    <div class="pair" id="libraryPair"><button class="btn" id="recordFolder"><svg class="icon"><use href="#folder"/></svg>指定資料夾</button></div>
   </div>
   <input type="file" multiple webkitdirectory hidden id="recordTree">
   <input type="file" multiple accept=".mp3,.flac,.ncm,.m4a" hidden id="recordInput">
@@ -782,7 +882,7 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
     <button id="speed" aria-label="恢復原速" title="點選恢復原速">1.00×</button>
   </div>
   <div class="plinth" id="plinth">
-    <div class="platter" id="platter" tabindex="0" role="slider" aria-label="轉動黑膠調整播放位置" aria-disabled="true" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+    <div class="mechanism"><div class="platter" id="platter" tabindex="0" role="slider" aria-label="轉動黑膠調整播放位置" aria-disabled="true" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
       <div class="vinyl" id="vinyl"><div class="label"><b>W</b><img id="sleeve" draggable="false" hidden alt="專輯封面"></div></div>
       <div class="sheen"></div>
       <span id="scrubTime" hidden></span>
@@ -799,28 +899,28 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
       <circle cx="78" cy="40" r="12" fill="#272839" stroke="#bebfca"/>
       <g transform="rotate(44 31 225)"><rect x="20" y="203" rx="3" width="22" height="40" fill="#292838" stroke="#9998b2"/><rect x="22" y="232" width="18" height="9" rx="2" fill="#a590ff"/></g>
     </svg>
-    <span class="deckcode" id="deckcode">WAVELY</span>
+    </div><span class="deckcode" id="deckcode">WAVELY</span>
   </div>
   <div class="now">
     <h2 id="recordTitle">尚未載入歌曲</h2><p id="recordArtist">NCM · FLAC · MP3 · ALAC</p>
-    <div class="timeline row"><time id="elapsed">0:00</time><input type="range" min="0" max="100" step=".05" value="0" id="seek" aria-label="播放位置" disabled><time id="length">0:00</time><button type="button" class="hint" data-hint="seek" aria-label="播放位置的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+    <div class="timeline row"><time id="elapsed">0:00</time><input type="range" min="0" max="100" step=".05" value="0" id="seek" aria-label="播放位置" disabled><time id="length">0:00</time></div>
     <div class="transport row">
       <button class="discbtn" id="shuffle" aria-label="隨機播放" title="隨機播放" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
       <button class="discbtn" id="prev" aria-label="上一首" title="上一首" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor"/></svg></button>
       <button class="discbtn" id="togglePlay" aria-label="播放" disabled><svg class="icon"><use href="#play"/></svg></button>
       <button class="discbtn" id="next" aria-label="下一首" title="下一首" disabled><svg class="icon" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/></svg></button>
-      <button class="discbtn" id="repeat" aria-label="循環關閉" title="循環關閉" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="m15 2 3 3-3 3M18 5H7a4 4 0 0 0-4 4v3m6 10-3-3 3-3m-3 3h11a4 4 0 0 0 4-4v-3"/></svg><b hidden id="repeatOne">1</b></button>
+      <button class="discbtn" id="repeat" aria-label="循環關閉" title="循環關閉" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 13V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M21 11v4a4 4 0 0 1-4 4H5m3 3-3-3 3-3"/><path id="repeatOne" visibility="hidden" stroke-width="2" d="M10.4 10.4 12.4 9v6M10.7 15h3.4"/></svg></button>
       
     </div>
     <div class="row between fine"><div class="pair"><label for="gain">音量</label><input type="range" min="0" max="100" id="gain" value="85"></div>
-    <div class="pair"><button class="plain" id="stats" aria-controls="meters" aria-expanded="false">詳細資訊 ▾</button><button type="button" class="hint" data-hint="stats" aria-label="詳細資訊的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div></div>
+    <div class="pair"><button class="plain" id="stats" aria-controls="meters" aria-expanded="false">詳細資訊 ▾</button></div></div>
     <p id="deckStatus" role="status"></p>
   </div>
 </section>
 <aside class="sideRail" aria-label="播放清單與詳細資訊"><div class="railStack">
 <section class="panel playlist">
   <div class="row between"><h2>播放清單 <b id="trackCount">0</b></h2><button class="plain" id="forget" disabled>清空歌單</button></div>
-  <div class="pair"><input id="trackQuery" type="search" placeholder="搜尋歌單" aria-label="搜尋歌單"><button type="button" class="hint" data-hint="query" aria-label="搜尋歌單的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></div>
+  <div class="pair"><input id="trackQuery" type="search" placeholder="搜尋歌單" aria-label="搜尋歌單"></div>
   <p id="deckEmpty">指定資料夾或選擇歌曲後，歌單會出現在這裡。</p>
   <div id="tracks" role="list" aria-label="本機音樂"></div>
 </section>
@@ -829,12 +929,12 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
     <p id="streamMeta"></p>
     <div class="row between"><h3>即時頻譜 <button type="button" class="hint" data-hint="spectrum" aria-label="即時頻譜的功能說明" aria-expanded="false"><span aria-hidden="true">!</span></button></h3><span id="probe">Hz · dBFS</span></div>
     <canvas id="spectrum" aria-label="音樂的即時頻譜，橫軸為赫茲，縱軸為分貝"></canvas>
-    <p id="fftNote">播放時顯示音訊能量，移動指標或點觸可讀值。</p>
+    <p id="fftNote" hidden>此瀏覽器無法啟動即時頻譜，仍可播放音樂。</p>
   </section>
 </div></aside>
 </div>
 </main>
-<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.3</small></footer>
+<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.4.1</small></footer>
 <dialog id="paletteDialog" aria-labelledby="paletteTitle"><div class="dialoghead row between"><h2 id="paletteTitle">介面配色</h2><button class="square close" aria-label="關閉配色選單"><svg class="icon"><use href="#cross"/></svg></button></div><div class="dialogbody"><div class="schemeGrid" role="group" aria-label="配色方案"><button class="scheme" data-scheme="iris" aria-pressed="false"><span class="chips" style="--c1:#242039;--c2:#6245df;--c3:#baa9ff"></span>鳶尾紫<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="ocean" aria-pressed="false"><span class="chips" style="--c1:#12293f;--c2:#1463c4;--c3:#8dc7ff"></span>深海藍<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="pine" aria-pressed="false"><span class="chips" style="--c1:#102e29;--c2:#097059;--c3:#80ddbb"></span>松針綠<svg class="icon"><use href="#check"/></svg></button>
@@ -875,10 +975,10 @@ input[type=range]#speedSlider{--fill:var(--lightAccent);--rail:#ffffff42;--paper
 
 <details><summary>08　黑膠播放器與歌單</summary><p>按「播放器模式」→「指定資料夾」→ 點一首歌。程式會包含子資料夾，依檔名自然排序。可直接選擇多個檔案。若手機沒有資料夾選取功能，請改按「選擇歌曲」。歌單支援 NCM、FLAC、MP3 和未加密的 ALAC 編碼 M4A。播放前請先將 ZIP 解壓縮。</p>
 <p>由左到右依序為隨機播放、上一首、播放或暫停、下一首和循環。按循環可切換整份歌單循環、單曲循環及關閉。按時間軸可快轉。切回轉檔頁時，音樂會繼續播放，歌單及進度都會保留。關閉網頁後需要重新指定資料夾。</p>
-<p>切換歌曲時才會讀取實際歌曲標籤和封面。NCM、ALAC 需要時間解碼。手機若要求手勢授權，載入後再按一次播放。行動系統可能暫停背景播放，或限制音量調整。</p></details>
+<p>加入歌單後會自動讀取曲名和歌手，缺少標籤時顯示原檔名。搜尋會隨讀取結果更新。播放歌曲時才會載入封面。滑鼠停在過長的歌名上可捲動查看完整文字。NCM、ALAC 需要時間解碼。手機若要求手勢授權，載入後再按一次播放。行動系統可能暫停背景播放，或限制音量調整。</p></details>
 <details><summary>轉檔時如何繼續聽音樂？</summary>
 <p>回到轉檔頁，左上方的迷你播放器會接手同一首歌。按上一首、播放或暫停、下一首即可控制歌單。拖曳下方的細滑桿可跳到其他位置。按喇叭調整音量，按封面或歌名可開啟完整播放器。若歌單是空的，按播放鍵即可直接選歌。</p>
-<p>頻譜以對數排列，低頻在左、高頻在右。數字預設顯示 20 Hz 到 20 kHz 範圍內最強的頻率與分貝讀值，點觸或移動游標可查看個別頻帶的峰值。讀值取自音量控制前的數位訊號，並受播放取樣率與 FFT 解析度限制，無法表示環境音壓。暫停或沒有音訊時，頻譜會停止。</p>
+<p>迷你播放器的頻譜由低頻排到高頻，下方顯示目前播放位置的音訊碼率（kbps）。進入黑膠播放器，展開「詳細資訊」可查看頻率和分貝讀值。</p>
 <p>轉檔和播放可以同時進行。若開啟轉檔清單的單曲試聽，歌單會暫停以免音樂重疊。按迷你播放器的播放鍵即可結束試聽並繼續歌單。</p></details>
 <details><summary>如何調整速度與轉動黑膠？</summary>
 <p>用滑鼠或手指左右拖曳上方的播放速度滑桿，每格 0.05 倍，範圍為 0.50～2.00 倍。點倍率數字回到 1.00 倍。切歌會保留倍率，轉檔速度與輸出的音訊內容不受影響。</p>
@@ -1230,7 +1330,7 @@ async function verify(d,total,progress,onFrame){
   check(crc===0&&(!total||total===samples),error);
   return samples;
 }
-async function flac(d,cover,tags,progress,forMP3=false){
+async function flac(d,cover,tags,progress,forMP3=false,playback=false){
   const r=reader(d);r.take(4);
   const blocks=[];let last=false,hasCover=false,otherPic;
   while(!last){
@@ -1250,7 +1350,12 @@ async function flac(d,cover,tags,progress,forMP3=false){
   const total=(v.getUint8(13)&15)*4294967296+v.getUint32(14);
   check(rate>0&&bits>=4,'不支援的 FLAC 音訊規格。');
   const audio=d.subarray(r.pos);
-  progress(52);const samples=await verify(audio,total,progress);
+  let start=0,prev=playback?frameHeader(audio,0):null;
+  const frameTable=prev?rateMap(rate):null;
+  progress(52);const samples=await verify(audio,total,progress,frameTable?(pos,h)=>{
+    frameTable.add(pos-start,prev.samples);prev=h;start=pos;
+  }:null);
+  if(frameTable)frameTable.add(audio.length-start,prev.samples);
   const comment=blocks.find(b=>b.type===4);
   const fields=comments(comment?.value,tags);
   if(comment)comment.value=fields;
@@ -1267,11 +1372,11 @@ async function flac(d,cover,tags,progress,forMP3=false){
     parts.push(header,value);
   });
   parts.push(audio);
-  return {blob:new Blob(parts,{type:'audio/flac'}),ext:'flac',cover:cover||otherPic,quality:(rate/1000)+' kHz · '+bits+' bit · '+duration(samples/rate)};
+  return {blob:new Blob(parts,{type:'audio/flac'}),frameTable,ext:'flac',cover:cover||otherPic,quality:(rate/1000)+' kHz · '+bits+' bit · '+duration(samples/rate)};
 }
 function duration(n){n=Math.floor(n);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 
-async function convert(file,progress,forMP3=false){
+async function convert(file,progress,forMP3=false,playback=false){
   check(globalThis.crypto?.subtle,'請將 HTML 下載到電腦，再用 Chrome 或 Edge 開啟。');
   const data=new Uint8Array(await file.arrayBuffer()),r=reader(data);
   check(str(r.take(8))==='CTENFDAM','無法辨識為 NCM，請選擇原始 .ncm 檔案。');
@@ -1289,7 +1394,7 @@ async function convert(file,progress,forMP3=false){
     progress(8+Math.round(42*end/d.length));await pauseUI();
   }
   const plain=stripID3(d);
-  if(str(plain.subarray(0,4))==='fLaC')return flac(plain,cover,tags,progress,forMP3);
+  if(str(plain.subarray(0,4))==='fLaC')return flac(plain,cover,tags,progress,forMP3,playback);
   if(findMP3(plain))return mp3Info(d,cover,tags);
   throw new Error('無法辨識內部音訊，可能是其他格式或不支援的 NCM 版本。');
 }
@@ -1656,7 +1761,7 @@ async function losslessJob(job,file,progress){
   return {blob:new Blob([id3(source.tags,source.cover),audio],{type:'audio/mpeg'}),ext:'mp3',quality:await mp3Quality(audio,kbps)+duration(pcm.length/pcm.sampleRate)};
 }
 
-function m4aTags(d){
+function m4aTags(d,labelsOnly=false){
   const tags={};let cover,seconds=0;
   try{
     const moov=boxes(d).find(b=>b.type==='moov'),mv=child(d,moov,'mvhd'),v=view(d);
@@ -1670,7 +1775,7 @@ function m4aTags(d){
       const key=String.fromCharCode(...d.subarray(item.pos+4,item.pos+8)),cell=child(d,item,'data');
       if(!cell)continue;
       const value=d.subarray(cell.body+8,cell.end);
-      if(key==='covr')cover=artwork(value);
+      if(key==='covr'&&!labelsOnly)cover=artwork(value);
       else if(key==='tmpo'&&value.length>=2)tags.BPM=[String(view(value).getUint16(value.length-2))];
       else if(key==='trkn'&&value.length>=4)tags.TRACKNUMBER=[String(view(value).getUint16(2))];
       else if(fields[key]&&value.length<=65536)tags[fields[key]]=[str(value)];
@@ -1690,13 +1795,82 @@ function summarize(info,file){
   const more=[['曲名',title],['歌手',artist],['專輯',album],['專輯歌手',get('ALBUMARTIST')],['曲序',track],['碟號',get('DISCNUMBER')],['日期',get('DATE')||get('YEAR')],['曲風',get('GENRE')],['作曲',get('COMPOSER')],['來源格式',format],['編碼',info.codec==='mp3'?'MP3（有損）':info.codec.toUpperCase()+'（無損）'],['取樣率',info.rate.toLocaleString('en-US')+' Hz'],['位元深度',info.bits?info.bits+' bit':''],['聲道',ch],['位元率',br],['時間',time],['檔案大小',file.size.toLocaleString('en-US')+' bytes']];
   return {title,artist,album,track,specs,more};
 }
-async function detect(file){
+// Read just the metadata for the playlist; skip mdat and cover artwork.
+async function movieLabels(file,read){
+  for(let p=0,count=0;p+8<=file.size&&count++<4096;){
+    const h=await read(p,16),v=view(h);
+    const type=str(h.subarray(4,8));
+    const size=v.getUint32(0);
+    const length=size===0?file.size-p:size===1?Number(v.getBigUint64(8)):size;
+    check(length>=(size===1?16:8)&&length<=file.size-p);
+    if(type==='moov'){
+      check(length<=33554432);
+      return m4aTags(await read(p,length),true).tags;
+    }
+    p+=length;
+  }
+  return {};
+}
+function textFrame(field){
+  if(field.length<2)return '';
+  const coding=['windows-1252',field[1]===254?'utf-16be':'utf-16le','utf-16be','utf-8'][field[0]];
+  if(!coding)return '';
+  return new TextDecoder(coding).decode(field.subarray(1)).replace(/\0+/g,' ').trim();
+}
+const idFields={TIT2:'TITLE',TPE1:'ARTIST',TALB:'ALBUM',TRCK:'TRACKNUMBER',TCON:'GENRE',TDRC:'DATE',TYER:'DATE',TPE2:'ALBUMARTIST',TPOS:'DISCNUMBER',TCOM:'COMPOSER',TBPM:'BPM',TT2:'TITLE',TP1:'ARTIST',TAL:'ALBUM',TP2:'ALBUMARTIST',TBP:'BPM',TRK:'TRACKNUMBER'};
+function syncSafe(d){return d.reduce((n,b)=>128*n+(b&127),0)}
+function idOffset(d){
+  if(!(d[5]&64)||d[3]===2)return 10;
+  return d[3]===4?10+syncSafe(d.subarray(10,14)):14+view(d).getUint32(10);
+}
+function idFrame(h,version){
+  const short=version===2;
+  const name=str(h.subarray(0,short?3:4));
+  if(!/^[A-Z0-9]{3,4}$/.test(name))return null;
+  const length=short?h[3]*65536+h[4]*256+h[5]:version===4?syncSafe(h.subarray(4,8)):view(h).getUint32(4);
+  return {name,length};
+}
+function legacyText(tags,tail){
+  if(tail.length!==128||str(tail.subarray(0,3))!=='TAG')return;
+  const legacy=new TextDecoder('windows-1252');
+  for(const [key,p] of [['TITLE',3],['ARTIST',33],['ALBUM',63]]){
+    if(tags[key]?.length)continue;
+    const block=tail.subarray(p,p+30);
+    const val=legacy.decode(block).split('\0')[0].trim();
+    if(val)tags[key]=[val];
+  }
+}
+async function idLabels(peek,front,end,length,metadata){
+  const tags=Object.create(null);
+  for(const [key,val] of Object.entries(metadata))if(typeof val==='string'&&val.trim())tags[key]=[val.trim()];
+  if(end&&[2,3,4].includes(front[3])){
+    const head=front[3]===2?6:10;
+    const slice=(p,n)=>p+n<=front.length?front.subarray(p,p+n):peek(p,n);
+    for(let p=idOffset(front),frames=0;p+head<=end&&frames++<1024;){
+      const part=idFrame(await slice(p,head),front[3]);
+      if(!part||!part.length||p+head+part.length>end)break;
+      p+=head;
+      const key=idFields[part.name];
+      if(key&&part.length<=131072){
+        const val=textFrame(await slice(p,part.length));
+        if(val)tags[key]=[val];
+      }
+      p+=part.length;
+    }
+  }
+  if(length>=128&&(!tags.TITLE||!tags.ARTIST))legacyText(tags,await peek(length-128,128));
+  return tags;
+}
+
+
+async function detect(file,labelsOnly=false,current=()=>true,playback=false){
   async function read(start,n){
-    check(start>=0&&start<file.size,'檔案不完整或沒有音訊。');
+    check(current()&&start>=0&&start<file.size,'檔案不完整或沒有音訊。');
     return new Uint8Array(await file.slice(start,start+n).arrayBuffer());
   }
   const front=await read(0,14);
   if(str(front.subarray(4,8))==='ftyp'){
+    if(labelsOnly)return {tags:await movieLabels(file,read)};
     const a=await probeM4A(file);
     return {...a,channels:a.info.channels,rate:a.info.rate,bits:a.info.bits};
   }
@@ -1713,7 +1887,7 @@ async function detect(file){
     const next=18+k+n,space=await read(next,13);check(space.length===13);
     const cap=view(space).getUint32(5,true),len=view(space).getUint32(9,true);
     check(len<=cap);offset=next+13+cap;
-    if(len&&len<=16777216)cover=artwork(await read(next+13,len));
+    if(!labelsOnly&&len&&len<=16777216)cover=artwork(await read(next+13,len));
   }
   async function peek(p,n=8192){
     const d=await read(offset+p,n);
@@ -1721,7 +1895,7 @@ async function detect(file){
     return d;
   }
   let d=await peek(0);
-  const size=tagSize(d);
+  const frontTag=d,size=tagSize(d);
   if(size)d=await peek(size);
   if(str(d.subarray(0,4))==='fLaC'){
     check(d.length>=42&&(d[4]&127)===0&&(view(d).getUint32(4)&0xffffff)===34,'FLAC 資訊不完整。');
@@ -1735,38 +1909,61 @@ async function detect(file){
       const type=h[0]&127,n=view(h).getUint32(0)&0xffffff;
       finished=!!(h[0]&128);p+=4;
       if(type===4&&n)Object.assign(tags,getComments(await peek(p,n)));
-      if(type===6&&n&&!cover)cover=pictured(await peek(p,n));
+      if(!labelsOnly&&type===6&&n&&!cover)cover=pictured(await peek(p,n));
       p+=n;
     }
     for(const [k,text] of Object.entries(metadata))if(text&&!tags[k])tags[k]=[text];
+    if(size&&(!tags.TITLE||!tags.ARTIST)){
+      const id=await idLabels(peek,frontTag,size,file.size-offset,{});
+      for(const [key,val] of Object.entries(id))if(!tags[key])tags[key]=val;
+    }
     const payload=file.size-offset-p;check(payload>0,'FLAC 缺少音訊內容。');
     return {ncm,codec:'flac',label:(ncm?'NCM（FLAC）':'FLAC')+' · '+rate/1000+' kHz · '+bits+' bit',tags,cover,rate,bits,channels,seconds:samples/rate,payload};
   }
   check(findMP3(d),'無法辨識音訊。支援 NCM、FLAC、MP3 與 ALAC 編碼的 M4A。');
-  const source=mp3Info(await peek(0,file.size-offset),cover,metadata);
-  return {ncm,codec:'mp3',label:(ncm?'NCM（MP3）':'MP3')+' · '+source.rate/1000+' kHz',tags:source.tags,cover:source.cover,cbr:source.cbr,channels:source.channels,rate:source.rate,seconds:source.seconds,payload:source.raw.length};
+  if(labelsOnly)return {tags:await idLabels(peek,frontTag,size,file.size-offset,metadata)};
+  const source=mp3Info(await peek(0,file.size-offset),cover,metadata,playback);
+  return {ncm,codec:'mp3',frameTable:source.frameTable,label:(ncm?'NCM（MP3）':'MP3')+' · '+source.rate/1000+' kHz',tags:source.tags,cover:source.cover,cbr:source.cbr,channels:source.channels,rate:source.rate,seconds:source.seconds,payload:source.raw.length};
 }
 
 
-function mp3Info(data,cover,metadata={}){
+// The optional Xing/Info frame carries metadata. Account for gapless playback
+// when the encoder also provides sample delay and end padding.
+function mp3Timing(audio,h){
+  const first=h.p,stop=first+h.size,mono=h.channels===1;
+  const p=first+4+(h.rate>=32000?(mono?17:32):(mono?9:17));
+  const trim={skip:0,start:0,end:0};
+  if(p+8>stop||!['Xing','Info'].includes(str(audio.subarray(p,p+4))))return trim;
+  const flags=view(audio).getUint32(p+4);
+  if(flags>15)return trim;
+  trim.skip=h.size;
+  const tag=p+8+((flags&1)?4:0)+((flags&2)?4:0)+((flags&4)?100:0)+((flags&8)?4:0);
+  if(tag+24>stop||!['LAME','Lavc','Lavf'].includes(str(audio.subarray(tag,tag+4))))return trim;
+  const delay=audio[tag+21]*16+(audio[tag+22]>>4);
+  const padding=(audio[tag+22]&15)*256+audio[tag+23];
+  if(delay<=3000&&padding>=529&&padding<=3000){
+    trim.start=delay+529;
+    trim.end=padding-529;
+  }
+  return trim;
+}
+
+
+function mp3Info(data,cover,metadata={},playback=false){
   const start=tagSize(data),audio=data.subarray(start);
   const header=findMP3(audio);check(header,'找不到完整的 MP3 音訊框。');
   const tags={};
   for(const [key,value] of Object.entries(metadata))if(typeof value==='string'&&value)tags[key]=[value];
-  // Read common ID3v2.3/v2.4 frames. Unknown optional tags do not block audio.
-  if(start>10&&(data[3]===3||data[3]===4)){
+  if(start>10&&[2,3,4].includes(data[3])){
     try{
-      const v=view(data),names={TIT2:'TITLE',TPE1:'ARTIST',TALB:'ALBUM',TRCK:'TRACKNUMBER',TCON:'GENRE',TDRC:'DATE',TYER:'DATE',TPE2:'ALBUMARTIST',TPOS:'DISCNUMBER',TCOM:'COMPOSER',TBPM:'BPM'};
-      for(let p=10;p+10<=start;){
-        const name=str(data.subarray(p,p+4));
-        let n=v.getUint32(p+4);
-        if(data[3]===4)n=data.subarray(p+4,p+8).reduce((a,b)=>128*a+b,0);
-        p+=10;if(!n||p+n>start)break;
+      const head=data[3]===2?6:10;
+      for(let p=idOffset(data);p+head<=start;){
+        const part=idFrame(data.subarray(p,p+head),data[3]);
+        if(!part||!part.length||p+head+part.length>start)break;
+        const {name,length:n}=part;p+=head;
         const f=data.subarray(p,p+n);p+=n;
-        if(names[name]&&f.length<131072){
-          const coding=['windows-1252',f[1]===254?'utf-16be':'utf-16le','utf-16be','utf-8'][f[0]];
-          const text=new TextDecoder(coding).decode(f.subarray(1)).replace(/\0/g,' ').trim();
-          if(text)tags[names[name]]=[text];
+        if(idFields[name]&&f.length<=131072){
+          const text=textFrame(f);if(text)tags[idFields[name]]=[text];
         }else if(name==='APIC'){
           const mimeEnd=f.indexOf(0,1);if(mimeEnd<0)continue;
           let i=mimeEnd+2;const step=f[0]===1||f[0]===2?2:1;
@@ -1776,16 +1973,19 @@ function mp3Info(data,cover,metadata={}){
       }
     }catch{}
   }
-  let cbr=header.kbps,count=0;
-  for(let p=header.p;p<audio.length;){
+  legacyText(tags,data.subarray(-128));
+  const trim=mp3Timing(audio,header),samples=header.rate>=32000?1152:576;
+  const frameTable=playback?rateMap(header.rate,trim.start,trim.end):null;
+  let cbr=0,count=0;
+  for(let p=header.p+trim.skip;p<audio.length;){
     const frame=mpeg(audio,p);
     if(!frame){check(str(audio.subarray(p,p+3))==='TAG'||str(audio.subarray(p,p+8))==='APETAGEX'||audio.subarray(p).every(x=>x===0),'MP3 音訊內容不完整。');break}
     check(frame.rate===header.rate&&p+frame.size<=audio.length,'MP3 音訊框不完整。');
-    if(frame.kbps!==header.kbps)cbr=0;
-    count++;p+=frame.size;
+    if(!count)cbr=frame.kbps;else if(frame.kbps!==cbr)cbr=0;
+    frameTable?.add(frame.size,samples,frame.kbps);count++;p+=frame.size;
   }
-  check(count>=2);
-  return {ext:'mp3',rate:header.rate,channels:header.channels,tags,cover,cbr,seconds:count*(header.rate>=32000?1152:576)/header.rate,decodeParts:[data],raw:audio};
+  check(count>=(trim.skip?1:2));
+  return {frameTable,ext:'mp3',rate:header.rate,channels:header.channels,tags,cover,cbr,seconds:Math.max(0,count*samples-trim.start-trim.end)/header.rate,decodeParts:[data],raw:audio};
 }
 function frameNumber(n){
   if(n<128)return [n];
@@ -2079,67 +2279,23 @@ function showError(msg=''){$('alert').hidden=!msg;$('alert').textContent=msg}
 
 const help={
   speed:'播放速度｜左右拖曳調整 0.50～2.00 倍，每格 0.05 倍。按右側的倍率恢復 1.00 倍。音樂和唱片同步變速，轉檔仍保留原速。',
-  palette:'介面配色｜點彩色圓點選擇配色。轉換器、播放器和即時頻譜會同步更新，也可另行調整深淺模式。',
-
-  mode:'播放器模式｜轉到黑膠播放器或返回轉檔。兩份清單各自保留，返回轉檔時可用左上角的迷你播放器繼續聆聽，切換頁面不會停止轉換。',
   custom:'自訂 MP3｜按左側選項，或直接從右側選擇標準固定位元率。低碼率可能降低輸出取樣率。請在單曲的目標格式選擇其他碼率。',
-
-  songs:'選擇歌曲｜手動選取一首或多首，取代目前歌單。手機若無法指定資料夾，可改用這個功能。',
-  library:'指定資料夾｜依路徑和檔名排序，包含子資料夾。選擇新資料夾會取代歌單，不影響轉換清單。按播放或點一首歌開始。',
-
-  query:'搜尋歌單｜依檔名、路徑或已讀到的曲名及歌手篩選。上下首仍以整份歌單為準。',
-  seek:'播放位置｜點選或拖曳時間軸跳到指定位置。歌曲讀取完成後才能跳轉。',
-
-
-  stats:'詳細資訊｜展開來源格式、取樣率、聲道、即時碼率及頻譜，再按一次收合。',
-
   spectrum:'即時頻譜｜橫軸從低頻到高頻，縱軸為數位訊號強度。這裡顯示播放訊號的頻譜，量測耳機頻率響應還需要麥克風和測試訊號。',
-
-  selectDone:'勾選全部已完成｜勾選所有已完成的歌曲，同時取消勾選尚未完成的歌曲，包括目前被篩選隱藏的項目。',
-  theme:'外觀｜依序為跟隨系統、淺色和深色。切換不影響轉換進度。',
-  guide:'詳細使用說明｜開啟操作步驟、檔名模板範例、音質說明及問題排解。按 Esc 關閉。',
   flac:'FLAC｜保留無損來源的音訊。若來源是 MP3，轉成 FLAC 只會增加檔案大小，不能恢復原有細節。',
-  br320:'MP3 320 kbps｜本工具最高的 MP3 位元率，適合優先考慮音質時使用。每分鐘約 2.4 MB。',
-  br256:'MP3 256 kbps｜每分鐘約 1.9 MB，兼顧檔案大小和音質。',
-  br128:'MP3 128 kbps｜每分鐘約 1 MB，檔案較小，適合語音或儲存空間有限的裝置。',
   lanes:'平行轉換｜拖曳選擇同時轉換上限 1～100 首。大檔或記憶體有限會自動減少數量，手機建議 1～2 首。',
-  drop:'拖曳匯入｜將檔案或資料夾拖進這裡。會自動略過內容相同的歌曲，所有資料都留在裝置上。',
-  file:'選擇檔案｜可一次選多首音樂或 ZIP。程式會根據檔案內容辨識音訊，先預覽再轉換。',
-  folder:'匯入資料夾｜會搜尋該目錄及子目錄內的音樂與 ZIP。瀏覽器的選取確認只授予本頁讀取權限。',
   zip:'匯入 ZIP｜支援普通 ZIP 的儲存與 Deflate 壓縮。加密、分卷或 ZIP64 請先解壓縮後加入。',
-  queue:'轉換清單｜新加入的可用歌曲預設已勾選。可逐首改格式、檔名或直接按單曲轉換。',
-  clear:'清空清單｜移除清單與暫存結果。原始檔、已下載的檔案都會保留。',
   start:'開始轉換｜只轉換已勾選且尚未完成的歌曲，包括被搜尋條件隱藏的歌曲。已完成的結果會保留。',
-  cancel:'停止全部｜取消本批進行中和等候中的歌曲。已完成的結果可繼續下載。取消後可重新轉換。',
-  retry:'重試失敗｜重試勾選的轉換失敗項目。讀取失敗請檢查原檔後重新加入。',
-  jump:'前往下載｜移到批次儲存區，確認已勾選的完成歌曲、檔案大小及下載方式。',
   select:'全選｜只勾選或取消勾選目前畫面列出的可用歌曲。篩選以外的勾選狀態維持原樣。',
-  inverse:'反選｜反轉目前顯示歌曲的勾選狀態。可先搜尋歌手，再針對搜尋結果操作。',
   apply:'套用預設｜把上方選好的輸出格式套用到所有已勾選歌曲。只切換上方預設不會改動清單。',
-  search:'搜尋｜輸入歌手、歌名、專輯、原檔名或輸出檔名。搜尋不會取消既有勾選。',
-  filter:'篩選｜只顯示指定狀態的歌曲。選「已勾選」可核對這次批次操作的範圍。',
-  sort:'排序｜選擇排序依據。箭頭可切換升冪與降冪，排序不會改變檔名或原始曲序。',
-  names:'批次命名｜展開命名工具。可先看範例，確認後再套用到已勾選歌曲。',
   pattern:'命名方式｜可選原始檔名、歌手與歌名、曲序與歌名、純歌名或自訂模板。',
   keep:'保留手動修改｜勾選時，套用批次命名會略過你曾經手動改名的歌曲。',
-  rename:'套用檔名｜將預覽的命名規則套用到已勾選的歌曲。檔名變更不會修改標籤，也不需要重新轉換。',
   template:'自訂模板｜點下方變數插入文字。例如 {track} - {title} 會輸出 01 - 歌名。副檔名會自動補上。',
-  output:'儲存結果｜只輸出已完成且勾選的歌曲。可按「勾選全部已完成」快速選取所有完成項目。',
-  batch:'批次名稱｜設定新資料夾或 ZIP 的名稱，無須輸入 .zip。不會變更單曲檔名。',
   preserve:'保留子資料夾｜保留匯入時的子目錄。取消後會集中儲存，遇到同名歌曲自動加上編號。',
   save:'儲存至資料夾｜選擇上層目錄後，程式會建立新的資料夾。瀏覽器若不支援，可使用 ZIP。',
   pack:'下載 ZIP｜將勾選且完成的歌曲包成一個 ZIP。即使只有一首也會打包。建議每批小於 4 GB。',
-  check:'單曲勾選｜決定這首歌是否參與批次轉換、套用格式、改名和下載。單曲按鈕不受勾選限制。',
-  art:'檢視封面｜點封面放大，按 Esc 或右上角關閉。沒有內嵌圖片時會顯示音符。',
-  details:'詳細資訊｜展開原始路徑、歌名、歌手、專輯、曲序、取樣率、位元率和大小等資料。',
   edit:'輸出檔名｜只改下載名稱。副檔名會按格式自動補上，不可用的檔名字元會替換成底線。',
   target:'單曲格式｜只調整這一首。更改已轉換歌曲的格式會清除舊結果，未儲存時會先詢問。',
-  single:'單曲轉換｜只處理這一首，不會更改其他歌曲或勾選狀態。失敗或取消後也可重試。',
   listen:'試聽｜轉換前播放來源，轉換後播放輸出。再按一次停止。試聽時會暫停歌單音樂，可從迷你播放器繼續播放。NCM 或 ALAC 第一次試聽需要先解碼。',
-  download:'下載單曲｜使用目前的輸出檔名下載。若只想改名，可以修改後再下載一次。',
-  remove:'移除歌曲｜從清單移除這一首及暫存結果，不會刪除電腦上的原檔。',
-  stopone:'取消單曲｜只取消這首的轉換，其他歌曲會繼續。完成後可重新選擇轉換。',
-  reset:'清除篩選｜清空搜尋文字，顯示所有歌曲，不會改變勾選狀態。'
 };
 function hint(key){
   const [title]=help[key].split('｜');
@@ -2317,7 +2473,7 @@ function discard(list,action){
   return !n||confirm('有 '+n+' 首尚未儲存。'+action+'會清除這些轉換結果，確定繼續嗎？');
 }
 function remove(j){
-  j.controller?.abort();release(j);if(j.art)URL.revokeObjectURL(j.art);
+  endScroll(j.el.querySelector('.trackName'));endScroll(j.artist);j.controller?.abort();release(j);if(j.art)URL.revokeObjectURL(j.art);
   jobs.delete(j);j.el.remove();if(activeHint&&j.el.contains(activeHint))closeHint();
 }
 function outputStem(j,value){
@@ -2361,22 +2517,23 @@ function sampleName(){
 }
 function preview(j){
   const input=j.input,m=j.meta=summarize(input,j.file);
-  j.title.textContent=j.title.title=m.title||stem(j.file.name);
+  endScroll(j.el.querySelector('.trackName'));endScroll(j.artist);
+  j.title.textContent=m.title||stem(j.file.name)||j.file.name;
   j.artist.textContent=[m.artist||'未知歌手',m.album||'未知專輯',m.track?'第 '+m.track+' 軌':''].filter(Boolean).join(' · ');
-  j.artist.title=j.artist.textContent;j.detail.textContent=m.specs.slice(1).join(' · ');
+  j.detail.textContent=m.specs.slice(1).join(' · ');
   j.badge.textContent=m.specs[0];j.badge.hidden=false;j.badge.classList.toggle('lossy',input.codec==='mp3');
   const data=j.el.querySelector('dl');
   for(const [label,value] of [['原始路徑',j.path],...m.more]){
-    if(!value&&!['曲名','歌手','專輯'].includes(label))continue;
+    if(!value||(label==='專輯歌手'&&value===m.artist))continue;
     const dt=document.createElement('dt'),dd=document.createElement('dd');
-    dt.textContent=label;dd.textContent=value||'未填寫';data.append(dt,dd);
+    dt.textContent=label;dd.textContent=value;data.append(dt,dd);
   }
   const cover=input.cover;
   if(cover){
     const img=new Image();img.alt='專輯封面';img.loading='lazy';
-    img.onerror=()=>{img.remove();j.cover.disabled=true;j.el.querySelector('.artHint').hidden=true};
+    img.onerror=()=>{img.remove();j.cover.disabled=true};
     j.art=URL.createObjectURL(new Blob([cover.data],{type:cover.type}));img.src=j.art;
-    j.cover.append(img);j.cover.disabled=false;j.el.querySelector('.artHint').hidden=false;
+    j.cover.append(img);j.cover.disabled=false;
     if(input.codec!=='alac')input.cover=null;
   }
   j.el.querySelector('.infoLine').hidden=false;j.el.querySelector('.controls').hidden=false;
@@ -2387,21 +2544,21 @@ function add(inputs,initial=preset){
   for(const x of inputs){
     const file=x.file||x,el=document.createElement('article');
     el.className='entry';
-    el.innerHTML='<div class="trackCheck pair"><input class="tick" type="checkbox" disabled>'+hint('check')+'</div>'+
-      '<div class="cover"><button class="art" aria-label="放大封面" disabled>'+icon('note')+'</button><span class="artHint" hidden>'+hint('art')+'</span></div>'+
+    el.innerHTML='<div class="trackCheck pair"><input class="tick" type="checkbox" disabled></div>'+
+      '<div class="cover"><button class="art" aria-label="放大封面" disabled>'+icon('note')+'</button></div>'+
       '<div class="song"><div class="trackName"><span class="badge" hidden></span><strong class="name"></strong></div><div class="artist"></div><div class="detail"></div></div>'+
-      '<div class="flags row"><span class="state">辨識中</span><div class="pair"><button class="square remove" aria-label="移除">'+icon('cross')+'</button>'+hint('remove')+'</div></div>'+
-      '<div class="infoLine" hidden><details><summary>詳細資訊</summary><dl></dl></details>'+hint('details')+'</div>'+
+      '<div class="flags row"><span class="state">辨識中</span><div class="pair"><button class="square remove" aria-label="移除">'+icon('cross')+'</button></div></div>'+
+      '<div class="infoLine" hidden><details><summary>詳細資訊</summary><dl></dl></details></div>'+
       '<div class="controls" hidden><div class="renameField"><div class="pair">輸出檔名'+hint('edit')+'</div><span class="editbox"><input class="edit" aria-label="輸出檔名" maxlength="140" autocomplete="off" spellcheck="false"><b class="suffix"></b></span></div>'+
       '<div class="selectField"><div class="pair">目標格式'+hint('target')+'</div><select class="format">'+options+'</select></div><div class="actions row">'+
       '<div class="pair"><button class="square listen" aria-label="試聽">'+icon('play')+'</button>'+hint('listen')+'</div>'+
-      '<div class="pair"><button class="btn single" disabled>轉換</button>'+hint('single')+'</div>'+
-      '<div class="pair" hidden><button class="btn secondary abort">取消</button>'+hint('stopone')+'</div>'+
-      '<div class="pair" hidden><a class="btn save" hidden>'+icon('download')+'下載</a>'+hint('download')+'</div></div></div>'+
+      '<div class="pair"><button class="btn single" disabled>轉換</button></div>'+
+      '<div class="pair" hidden><button class="btn secondary abort">取消</button></div>'+
+      '<div class="pair" hidden><a class="btn save" hidden>'+icon('download')+'下載</a></div></div></div>'+
       '<div class="feedback"><progress max="100" value="0" hidden aria-label="轉換進度"></progress><div class="note" hidden></div><div class="result" hidden></div></div>';
     const find=s=>el.querySelector(s);
     const j={file,source:file,path:x.path||file.name,folders:x.folders||[],error:x.error,initial,el,number:++serial,reading:true,stateKey:'reading',target:'',title:find('.name'),artist:find('.artist'),detail:find('.detail'),state:find('.state'),bar:find('progress'),link:find('.save'),select:find('.format'),single:find('.single'),note:find('.note'),result:find('.result'),edit:find('.edit'),suffix:find('.suffix'),listen:find('.listen'),abort:find('.abort'),check:find('.tick'),badge:find('.badge'),cover:find('.art')};
-    j.title.textContent=j.title.title=file.name;j.detail.textContent=sizeText(file.size);
+    j.title.textContent=file.name;j.detail.textContent=sizeText(file.size);
     j.check.setAttribute('aria-label','勾選 '+file.name);j.check.onchange=update;
     j.select.setAttribute('aria-label',file.name+' 的輸出格式');
     j.select.onchange=()=>{if(discard([j],'變更格式'))chooseTarget(j,j.select.value);else j.select.value=j.target;update()};
@@ -2538,7 +2695,16 @@ async function run(queue){
   running=true;currentBatch=batch;stopAudio();showError();$('exportStatus').textContent='';
   $('overall').hidden=false;$('cancel').disabled=false;
   const lanes=getLanes(),budget=memoryCap();
-  let memory=0,index=0;
+  let memory=0,index=0,progressTimer=null;
+  function updateProgress(){
+    if(progressTimer!==null)return;
+    progressTimer=setTimeout(()=>{
+      progressTimer=null;
+      if(currentBatch!==batch)return;
+      showProgress(batch);
+      if($('filter').value)$('noMatch').hidden=[...jobs].some(j=>!j.el.hidden);
+    },60);
+  }
   for(const j of batch){
     j.controller=new AbortController();j.bar.value=0;j.result.hidden=true;
     status(j,'waiting','等候中');
@@ -2546,7 +2712,7 @@ async function run(queue){
     j.controller.signal.addEventListener('abort',()=>{
       if(j.stateKey==='waiting'){status(j,'cancelled','已取消');syncRow(j)}
       else if(live(j))j.state.textContent='正在停止';
-      showProgress(batch);
+      updateProgress();
     },{once:true});
   }
   update();showProgress(batch);
@@ -2554,10 +2720,10 @@ async function run(queue){
     const signal=j.controller.signal;
     function report(n,phase){
       if(signal.aborted)throw Error('已取消');
-      j.bar.value=n;j.state.textContent=(phase||'轉換中')+' '+n+'%';showProgress(batch);
+      j.bar.value=n;j.state.textContent=(phase||'轉換中')+' '+n+'%';updateProgress();
     }
     try{
-      status(j,'working','讀取中');j.bar.hidden=false;syncRow(j);showProgress(batch);
+      status(j,'working','讀取中');j.bar.hidden=false;syncRow(j);updateProgress();
       const file=await openTrack(j);
       report(0,'讀取中');
       const res=await convertTrack(j,file,report);
@@ -2572,7 +2738,7 @@ async function run(queue){
         status(j,'failed','轉換失敗');j.result.hidden=false;
         j.result.textContent=err instanceof DOMException?'讀取失敗，請重新加入檔案。':err.message||'無法轉換這個檔案。';
       }
-    }finally{j.bar.hidden=true;syncRow(j);showProgress(batch)}
+    }finally{j.bar.hidden=true;syncRow(j);updateProgress()}
   }
   const active=new Set();
   try{
@@ -2588,6 +2754,7 @@ async function run(queue){
       if(active.size)await Promise.race(active);
     }
   }finally{
+    clearTimeout(progressTimer);showProgress(batch);
     for(const j of batch)j.controller=null;
     running=false;currentBatch=null;$('overall').hidden=true;
     if($('sort').value==='state')resort();
@@ -2720,15 +2887,15 @@ window.addEventListener('drop',async e=>{
 });
 update();
 // Pair each compressed frame with its actual playback time, excluding artwork and tags.
-function rateMap(hz){
+function rateMap(hz,skipStart=0,skipEnd=0){
   const times=[],rates=[];
-  let count=0;
+  let count=-skipStart;
   return {
     add(bytes,samples,kbps){
       if(samples<=0||bytes<=0)return;
       times.push(count/hz);rates.push(kbps||Math.round(bytes*8*hz/samples/1000));count+=samples;
     },
-    get length(){return count/hz},
+    get length(){return Math.max(0,count-skipEnd)/hz},
     at(t){
       if(!rates.length)return null;
       let l=0,r=times.length-1;
@@ -2742,11 +2909,7 @@ async function indexTrack(blob,meta,guard){
   const bytes=new Uint8Array(await blob.arrayBuffer());guard();
   const d=stripID3(bytes),table=rateMap(meta.rate);
   if(meta.codec==='mp3'){
-    const first=findMP3(d);check(first);
-    for(let p=first.p;p<d.length;){
-      const h=mpeg(d,p);if(!h||p+h.size>d.length)break;
-      table.add(h.size,h.rate>=32000?1152:576,h.kbps);p+=h.size;
-    }
+    return mp3Info(d,null,{},true).frameTable;
   }else if(meta.codec==='flac'){
     check(str(d.subarray(0,4))==='fLaC');
     let p=4,last=false;
@@ -2834,8 +2997,10 @@ function plot(){
   }
 }
 function showRate(){
-  const n=tableNow?.at(turn.currentTime||0);
-  $('bps').textContent=n?n+' kbps':indexing?'分析中…':indexError?'無法讀取':'—';
+  const n=currentBlob&&tableNow?.at(dragLP?.time??(turn.currentTime||0));
+  const label=n?n+' kbps':indexing?'分析中…':indexError?'無法讀取':'— kbps';
+  if($('bps').textContent!==label)$('bps').textContent=label;
+  if($('miniProbe').textContent!==label)$('miniProbe').textContent=label;
 }
 function refreshMeter(time=0){
   cancelAnimationFrame(raf);raf=0;
@@ -2844,7 +3009,7 @@ function refreshMeter(time=0){
   if(!compact&&$('meters').hidden)return;
   if(!time||time-lastPlot>=40){
     lastPlot=time;
-    if(compact)plotCompact();else{showRate();plot()}
+    showRate();if(compact)plotCompact();else plot();
   }
   if(!turn.paused&&!turn.ended)raf=requestAnimationFrame(refreshMeter);
 }
@@ -2856,7 +3021,8 @@ window.addEventListener('resize',()=>refreshMeter());
 document.addEventListener('visibilitychange',()=>refreshMeter());
 let tableNow=null,indexing=false,indexError=false;
 async function ensureIndex(){
-  if($('deck').hidden||$('meters').hidden||!currentBlob||!trackMeta||tableNow||indexing)return;
+  if((!$('deck').hidden&&$('meters').hidden)||!currentBlob||!trackMeta||indexing)return;
+  if(tableNow){showRate();return}
   const id=turnId;indexing=true;indexError=false;showRate();
   try{
     const t=await indexTrack(currentBlob,trackMeta,()=>check(id===turnId));
@@ -2995,7 +3161,7 @@ function dragDisc(e){
     const delta=wrapDeg(a-d.last+180)-180;
     d.time=Math.min(turn.duration,Math.max(0,d.time+delta/6));
     showDeg(d.angle+6*(d.time-d.start));
-    $('scrubTime').textContent=duration(d.time);
+    $('scrubTime').textContent=duration(d.time);showRate();
     $('seek').value=d.time;tintTrack($('seek'));$('elapsed').textContent=duration(d.time);
     platter.setAttribute('aria-valuenow',String(d.time));
     platter.setAttribute('aria-valuetext',duration(d.time)+' / '+duration(turn.duration));
@@ -3036,16 +3202,16 @@ let records=[],atRecord=-1,turnId=0,currentBlob=null,trackMeta=null,playURL='',s
 let shuffleBag=[],past=[],cycleStarted=false;
 const deckMessage=s=>{$('deckStatus').textContent=s;miniSync();if(s&&$('deck').hidden&&!loadingRecord)toast(s)};
 function modeDeck(show){
-  closeHint();
+  clearScrolls();closeHint();
   if(show)stopAudio();
-  volumePanel(false);clearMiniProbe();
+  volumePanel(false);
   $('mini').hidden=show;$('wordmark').hidden=!show;
   $('converter').hidden=show;$('deck').hidden=!show;
   $('modeDeck').setAttribute('aria-pressed',String(show));
   $('modeDeck').innerHTML=icon(show?'note':'play')+(show?'返回轉檔':'播放器模式');
   window.scrollTo(0,0);
   miniSync();clockSpin(discLive);refreshMeter();
-  if(show){revealCurrent();ensureIndex()}
+  if(show)revealCurrent();ensureIndex();
 }
 $('modeDeck').onclick=()=>modeDeck($('deck').hidden);
 function updateSongState(active){
@@ -3065,7 +3231,7 @@ function timeline(){
   $('seek').disabled=!len;$('seek').max=len||1;$('seek').value=t;tintTrack($('seek'));
   $('plinth').style.setProperty('--armAngle',(23+(len?Math.min(1,t/len)*8:0))+'deg');
   $('seek').setAttribute('aria-valuetext',duration(t)+' / '+duration(len));
-  if(!$('meters').hidden)showRate();
+  if($('deck').hidden||!$('meters').hidden)showRate();
 }
 turn.onloadedmetadata=turn.ondurationchange=turn.ontimeupdate=timeline;
 turn.onplay=()=>miniSync();
@@ -3081,15 +3247,113 @@ function unloadRecord(){
   turn.pause();turn.removeAttribute('src');turn.load();
   for(const url of [playURL,sleeveURL])if(url)URL.revokeObjectURL(url);
   playURL=sleeveURL='';$('sleeve').hidden=true;$('sleeve').removeAttribute('src');
-  $('streamMeta').textContent='';$('bps').textContent='—';$('deckcode').textContent='WAVELY';
-  probeX=null;$('probe').textContent='Hz · dBFS';
+  $('streamMeta').textContent='';$('miniProbe').textContent=$('bps').textContent='— kbps';$('deckcode').textContent='WAVELY';
+  $('fftNote').hidden=true;probeX=null;$('probe').textContent='Hz · dBFS';
   $('seek').disabled=true;$('seek').value=0;tintTrack($('seek'));$('elapsed').textContent=$('length').textContent='0:00';
   updateSongState(false);
 }
+// Animate only clipped text under the pointer or keyboard focus. No cloned labels.
+const motionOff=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const rollingSelectors='.songbtn,.trackName,.artist,#recordTitle,#recordArtist,#miniTitle,#recordRoot';
+const rollingJobs=new Map();
+function endScroll(host){
+  const set=rollingJobs.get(host);
+  if(!set)return;
+  rollingJobs.delete(host);
+  for(const {node,span,animation} of set){
+    animation.cancel();
+    node.classList.remove('readingLine');
+    if(span.parentNode===node)node.textContent=span.textContent;
+  }
+}
+function clearScrolls(){
+  for(const host of rollingJobs.keys())endScroll(host);
+}
+function beginScroll(host){
+  if(!host||rollingJobs.has(host)||motionOff?.matches)return;
+  const nodes=host.matches('.songbtn')?host.querySelectorAll('strong,small'):host.matches('.trackName')?host.querySelectorAll('.name'):[host];
+  const set=[];
+  for(const node of nodes){
+    if(!node.clientWidth||node.scrollWidth<=node.clientWidth+1||!node.animate)continue;
+    const span=document.createElement('span');
+    span.className='rollingText';span.textContent=node.textContent;
+    node.replaceChildren(span);node.classList.add('readingLine');
+    const distance=Math.max(0,span.scrollWidth-node.clientWidth);
+    if(distance<=1){node.textContent=span.textContent;node.classList.remove('readingLine');continue}
+    const duration=Math.max(1500,distance/27*1000);
+    const animation=span.animate([{transform:'translateX(0)'},{transform:'translateX(-'+distance+'px)'}],{
+      duration,delay:450,easing:'linear',fill:'both'
+    });
+    set.push({node,span,animation});
+  }
+  if(set.length)rollingJobs.set(host,set);
+}
+document.addEventListener('pointerover',e=>{
+  if(e.pointerType==='touch')return;
+  const host=e.target.closest(rollingSelectors);
+  if(host&&!host.contains(e.relatedTarget))beginScroll(host);
+});
+document.addEventListener('pointerout',e=>{
+  const host=e.target.closest(rollingSelectors);
+  if(host&&!host.contains(e.relatedTarget))endScroll(host);
+});
+document.addEventListener('focusin',e=>{
+  const host=e.target.closest(rollingSelectors);
+  if(host&&host.matches(':focus-visible'))beginScroll(host);
+});
+document.addEventListener('focusout',e=>endScroll(e.target.closest(rollingSelectors)));
+window.addEventListener('resize',clearScrolls);
+motionOff?.addEventListener?.('change',clearScrolls);
+
+
+let readingLabels=Promise.resolve();
+function songText(tags,key){return (tags?.[key]||[]).join(' / ').replace(/\0/g,'').trim()}
+function updateLabels(row,tags){
+  const title=songText(tags,'TITLE')||stem(row.file.name)||row.file.name;
+  const artist=songText(tags,'ARTIST')||songText(tags,'ALBUMARTIST');
+  const album=songText(tags,'ALBUM');
+  endScroll(row.button);row.title.textContent=title;
+  row.by.textContent=[artist,album].filter(Boolean).join(' · ')||row.fallback;
+  row.button.setAttribute('aria-label',title+' · '+row.by.textContent);
+  row.button.setAttribute('aria-description',row.path);
+  row.query=[row.path,title,artist,album,row.by.textContent].join(' ').toLowerCase();
+  if(records[0]===row&&atRecord===-1){
+    endScroll($('recordTitle'));endScroll($('recordArtist'));
+    $('recordTitle').textContent=title;
+    if(artist||album)$('recordArtist').textContent=row.by.textContent;
+    miniSync();
+  }
+  if($('trackQuery').value.trim())scheduleFilter();
+}
+let filterPending=false;
+function scheduleFilter(){
+  if(filterPending)return;
+  filterPending=true;
+  setTimeout(()=>{filterPending=false;filterSongs()},60);
+}
+async function readPlaylistLabels(batch){
+  let next=0;
+  const current=()=>batch===records;
+  async function consume(){
+    while(current()&&next<batch.length){
+      const item=batch[next++];
+      try{
+        const data=await detect(item.file,true,current);
+        if(!current())return;
+        if(!item.playbackTags)updateLabels(item,data.tags);
+      }catch{ /* An unreadable tag should not hide the filename or stop the rest of the list. */ }
+      if(next%12===0)await new Promise(resolve=>setTimeout(resolve,0));
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(3,batch.length)},consume));
+  if(current())filterSongs();
+}
+
+
 function filterSongs(){
   const q=$('trackQuery').value.trim().toLowerCase();
   let n=0;
-  for(const r of records){r.row.hidden=!!q&&!(r.path+' '+r.title.textContent+' '+r.by.textContent).toLowerCase().includes(q);if(!r.row.hidden)n++}
+  for(const r of records){r.row.hidden=!!q&&!r.query.includes(q);if(!r.row.hidden)n++}
   $('trackCount').textContent=q?n+' / '+records.length:records.length;
   $('deckEmpty').hidden=!!n;
   $('deckEmpty').textContent=records.length?'找不到符合的歌曲。':'指定資料夾或選擇歌曲後，歌單會出現在這裡。';
@@ -3098,16 +3362,16 @@ $('trackQuery').oninput=filterSongs;
 function loadRecords(inputs){
   const picked=Array.from(inputs).map(x=>({file:x.file||x,path:x.path||x.webkitRelativePath||x.name})).filter(x=>audioPath(x.file.name)&&!/(^|\/)(__MACOSX\/|\._)/i.test(x.path)).sort((a,b)=>a.path.localeCompare(b.path,'zh-TW',{numeric:true}));
   if(!picked.length&&inputs.length){deckMessage('找不到支援的音樂，請選 NCM、FLAC、MP3 或 ALAC 的 M4A。');return false}
-  unloadRecord();atRecord=-1;records=[];past=[];shuffleBag=[];cycleStarted=false;$('trackQuery').value='';
+  clearScrolls();unloadRecord();atRecord=-1;records=[];past=[];shuffleBag=[];cycleStarted=false;$('trackQuery').value='';
   const fragment=document.createDocumentFragment();
   for(const {file,path} of picked){
     const row=document.createElement('div'),button=document.createElement('button'),label=document.createElement('span'),title=document.createElement('strong'),by=document.createElement('small'),no=document.createElement('span'),codec=document.createElement('b');
     const index=records.length;
-    row.setAttribute('role','listitem');button.className='songbtn';button.title=path;no.textContent=String(index+1).padStart(2,'0');
-    title.textContent=stem(file.name);by.textContent=path.split('/').slice(0,-1).join(' / ')||sizeText(file.size);
+    row.setAttribute('role','listitem');button.className='songbtn';button.setAttribute('aria-description',path);no.textContent=String(index+1).padStart(2,'0');
+    title.textContent=stem(file.name)||file.name;by.textContent=path.split('/').slice(0,-1).join(' / ')||sizeText(file.size);
     codec.textContent=file.name.split('.').pop().toUpperCase();
     label.append(title,by);button.append(no,label,codec);row.append(button);fragment.append(row);
-    records.push({file,path,row,button,title,by,codec});
+    records.push({file,path,row,button,title,by,codec,fallback:by.textContent,query:path.toLowerCase(),playbackTags:false});
     button.onclick=()=>{if(index===atRecord&&playURL)return toggleRecord();shuffleBag=[];cycleStarted=false;return playRecord(index)};
   }
   $('tracks').replaceChildren(fragment);$('tracks').scrollTop=0;filterSongs();
@@ -3117,6 +3381,7 @@ function loadRecords(inputs){
   $('recordArtist').textContent=records.length?'按播放開始，或點選歌單中的歌曲。':'NCM · FLAC · MP3 · ALAC';
   for(const id of ['prev','next','togglePlay','forget'])$(id).disabled=!records.length;
   deckMessage('');refreshMeter();
+  readingLabels=readPlaylistLabels(records);
 }
 for(const [button,picker] of [['recordFolder','recordTree'],['recordFiles','recordInput']]){
   $(button).onclick=()=>$(picker).click();
@@ -3125,7 +3390,7 @@ for(const [button,picker] of [['recordFolder','recordTree'],['recordFiles','reco
 if(!('webkitdirectory' in $('recordTree')))$('libraryPair').hidden=true;
 $('forget').onclick=()=>loadRecords([]);
 function setMeterInfo(){
-  $('fftNote').textContent=scope?'FFT 8192 · '+(engine.sampleRate/1000)+' kHz · 移動游標或點觸查看讀值。':'此瀏覽器無法啟動即時頻譜，仍可使用播放器。';
+  $('fftNote').hidden=!!scope;
 }
 async function resumeRecord(){
   stopAudio();const id=turnId;initGraph();setMeterInfo();
@@ -3143,7 +3408,7 @@ async function playRecord(index,remember=true){
     if(remember&&index!==atRecord){past.push(atRecord);if(past.length>2000)past.shift()}
     records[atRecord].button.removeAttribute('aria-current');
   }
-  unloadRecord();const id=turnId;atRecord=index;loadingRecord=true;
+  clearScrolls();unloadRecord();const id=turnId;atRecord=index;loadingRecord=true;
   const item=records[index],file=item.file;
   const guard=()=>check(id===turnId,'已切換歌曲');
   item.button.setAttribute('aria-current','true');
@@ -3152,14 +3417,15 @@ async function playRecord(index,remember=true){
   if(!item.row.hidden&&(y<list.scrollTop||y+item.row.offsetHeight>list.scrollTop+list.clientHeight))list.scrollTop=Math.max(0,y-list.clientHeight*.4);
   $('recordTitle').textContent=item.title.textContent;$('recordArtist').textContent='讀取中…';deckMessage('正在準備歌曲…');
   try{
-    const input=await detect(file);guard();
+    const input=await detect(file,false,()=>id===turnId,true);guard();
+    if(input.frameTable)tableNow=input.frameTable;
     const m=summarize(input,file);
-    item.title.textContent=$('recordTitle').textContent=m.title||stem(file.name);
-    item.by.textContent=$('recordArtist').textContent=[m.artist||'未知歌手',m.album].filter(Boolean).join(' · ');
-    $('recordTitle').title=$('recordTitle').textContent;$('recordArtist').title=$('recordArtist').textContent;
+    item.playbackTags=true;updateLabels(item,input.tags);
+    $('recordTitle').textContent=item.title.textContent;
+    $('recordArtist').textContent=[m.artist||'未知歌手',m.album].filter(Boolean).join(' · ');
     item.codec.textContent=input.ncm?'NCM':input.codec.toUpperCase();
     $('deckcode').textContent=input.codec.toUpperCase()+'   /   '+input.rate/1000+' kHz';
-    $('streamMeta').textContent=m.specs.join(' · ');
+    $('streamMeta').textContent=m.specs.slice(0,input.bits?4:3).join(' · ');
     if(input.cover){
       sleeveURL=URL.createObjectURL(new Blob([input.cover.data],{type:input.cover.type}));
       $('sleeve').onerror=()=>{$('sleeve').hidden=true};$('sleeve').hidden=false;$('sleeve').src=sleeveURL;input.cover=null;
@@ -3167,7 +3433,7 @@ async function playRecord(index,remember=true){
     trackMeta=input;sourceTempo=tagTempo(input.tags);showSpeed();
     let blob=file;
     if(input.ncm){
-      const source=await convert(file,guard);guard();
+      const source=await convert(file,guard,false,true);guard();if(source.frameTable)tableNow=source.frameTable;
       blob=source.blob||new Blob(source.decodeParts,{type:'audio/mpeg'});
     }else if(input.codec==='alac'){
       const map=rateMap(input.rate);
@@ -3212,7 +3478,7 @@ $('shuffle').onclick=()=>{
 };
 $('repeat').onclick=()=>{
   repeatMode=(repeatMode+1)%3;const label=['循環關閉','整份歌單循環','單曲循環'][repeatMode];
-  $('repeat').title=label;$('repeat').setAttribute('aria-label',label);$('repeat').setAttribute('aria-pressed',String(repeatMode!==0));$('repeatOne').hidden=repeatMode!==2;toast(label);
+  $('repeat').title=label;$('repeat').setAttribute('aria-label',label);$('repeat').setAttribute('aria-pressed',String(repeatMode!==0));$('repeatOne').setAttribute('visibility',repeatMode===2?'visible':'hidden');toast(label);
 };
 
 
@@ -3235,7 +3501,7 @@ $('customRate').onchange=()=>{
 updatePerf();
 
 // The header and turntable share the same media element and the same audio graph.
-let miniPointer=null,miniPointerTimer=0;
+
 function miniClock(){
   const ready=!!records.length,len=Number.isFinite(turn.duration)?turn.duration:0;
   const t=turn.currentTime||0,seek=$('miniSeek');
@@ -3254,9 +3520,9 @@ function miniSync(){
   btn.innerHTML=icon(loadingRecord||live?'pause':'play');
   $('miniPrev').disabled=$('miniNext').disabled=!ready;
   const title=ready?($('recordTitle').textContent||records[0].title.textContent):'Wavely';
-  $('miniTitle').textContent=title;
-  $('miniTitle').title=ready?title+' · 開啟黑膠播放器':'開啟黑膠播放器';
-  $('miniTitle').setAttribute('aria-label',$('miniTitle').title);
+  if($('miniTitle').textContent!==title){endScroll($('miniTitle'));$('miniTitle').textContent=title}
+
+  $('miniTitle').setAttribute('aria-label',ready?title+' · 開啟黑膠播放器':'開啟黑膠播放器');
   const img=$('miniArt');
   if(ready&&sleeveURL){
     if(img.src!==sleeveURL){img.hidden=false;img.src=sleeveURL}
@@ -3305,49 +3571,35 @@ function compactBands(bins,rate,size,count){
     const after=n===count?maxBin:Math.min(maxBin,Math.ceil(20*(high/20)**(n/count)/step));
     bands.push(binPeak(bins,first,after));first=after;
   }
-  return {bands,peak:binPeak(bins,lo,maxBin),step};
+  return {bands,step};
 }
 function plotCompact(){
-  const c=$('miniFFT'),label=$('miniProbe'),w=c.clientWidth,h=c.clientHeight;
+  const c=$('miniFFT'),w=c.clientWidth,h=c.clientHeight;
   const live=!!currentBlob&&!!playURL&&!turn.paused&&!turn.ended&&!loadingRecord&&discLive;
   const supported=!!(engine&&scope&&spectrumBins);
-  const text=!records.length||!playURL?'即時頻譜':!live?(turn.ended?'播放結束':turn.paused?'已暫停':'載入中…'):!supported?'無法取得頻譜':'— Hz · — dB';
-  if(!w||!h||!c.getContext){label.textContent=text;return}
+  if(!w||!h||!c.getContext)return;
   const g=c.getContext('2d');if(!g)return;
   const scale=Math.min(window.devicePixelRatio||1,2);
   if(c.width!==Math.round(w*scale)||c.height!==Math.round(h*scale)){c.width=Math.round(w*scale);c.height=Math.round(h*scale)}
   g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h);
   if(!live||!supported||engine.state!=='running'){
-    label.textContent=live&&supported?'等待音訊':text;
+
     g.fillStyle=currentPalette[5]+'55';g.fillRect(1,h/2,w-2,1);return;
   }
   scope.getFloatFrequencyData(spectrumBins);
   const count=Math.max(12,Math.min(54,Math.floor(w/5)));
-  const {bands,peak,step}=compactBands(spectrumBins,engine.sampleRate,scope.fftSize,count);
-  const width=w/count,chosen=miniPointer===null?-1:Math.min(count-1,Math.max(0,Math.floor(miniPointer*count)));
+  const {bands}=compactBands(spectrumBins,engine.sampleRate,scope.fftSize,count);
+  const width=w/count;
   const gradient=g.createLinearGradient(0,h,0,0);
   gradient.addColorStop(0,currentPalette[3]);gradient.addColorStop(.84,currentPalette[5]);gradient.addColorStop(1,currentPalette[4]);
   for(let i=0;i<count;i++){
     const k=bands[i];if(k<0)continue;
     const height=Math.min(1,Math.max(0,(spectrumBins[k]+90)/90))*h;
     if(!height)continue;
-    g.fillStyle=chosen===i?currentPalette[5]:gradient;
+    g.fillStyle=gradient;
     g.fillRect(i*width+.8,h-height,Math.max(1,width-1.6),height);
   }
-  const k=chosen<0?peak:bands[chosen];
-  label.textContent=k<0?text:Math.round(k*step)+' Hz · '+spectrumBins[k].toFixed(1)+' dB';
 }
-function clearMiniProbe(){
-  clearTimeout(miniPointerTimer);miniPointer=null;
-}
-for(const type of ['pointerdown','pointermove'])$('miniFFT').addEventListener(type,e=>{
-  const r=$('miniFFT').getBoundingClientRect();
-  if(!r.width)return;
-  clearMiniProbe();miniPointer=(e.clientX-r.left)/r.width;
-  if(e.pointerType!=='mouse')miniPointerTimer=setTimeout(clearMiniProbe,2100);
-  refreshMeter();
-});
-$('miniFFT').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clearMiniProbe()});
 miniReady=true;miniSync();miniVolume();plotCompact();
 
 
