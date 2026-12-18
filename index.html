@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; worker-src blob:; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>Wavely ｜ 音訊轉換與黑膠播放器</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236248ed'/%3E%3Cpath d='M6 14v5m5-10v14m5-18v21m5-16v11m5-8v4' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>:root{color-scheme:light;--bg:#f6f7fc;--paper:#fff;--ink:#202038;--grey:#62677e;--faint:#777c91;--soft:#f6f7fc;--line:#e1e3ef;--accent:#5940d7;--strong:#6245df;--tint:#efecff;--edge:#c5bafa;--good:#087256;--mint:#e0f6ed;--amber:#885315;--sand:#fff0d4;--red:#bd304d;--glow:#edeafe;--shadow:0 4px 16px #37345e05;--tip:#24223f;--tiptext:#fff}
@@ -712,11 +712,48 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
  .songbtn:hover strong,.songbtn:focus-visible strong,#recordTitle:hover,#recordArtist:hover,.trackName:hover .name,.artist:hover{white-space:normal;overflow-wrap:anywhere}
 }
 
+#driveDialog{width:520px}
+#driveHeading{gap:10px}
+#driveHeading svg{width:24px;height:24px;color:var(--accent)}
+#driveDialog .dialogfoot{gap:9px}
+#driveForm label:not(.check){display:block;font-size:14px;font-weight:650}
+#driveForm input:not([type=checkbox]){display:block;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;min-height:44px;padding:10px 12px;width:100%;font-size:16px;margin-top:7px}
+#driveForm input::placeholder{color:var(--grey)}
+#driveForm input:focus{border-color:var(--accent)}
+#driveForm .check{gap:9px;font-size:14px;min-height:38px;cursor:pointer}
+#driveForm p,#driveForm li{font-size:13px;line-height:1.65;color:var(--grey)}
+#driveForm ol{padding-left:20px;margin:8px 0 0}
+#driveForm li+li{margin-top:5px}
+#driveForm details{padding:10px 0 14px}
+#driveForm summary,#driveForm a{color:var(--accent);font-size:13px}
+#driveKeyReady,#driveConfig{margin:18px 0 10px}
+#driveKeyReady,#driveStatus{border-radius:10px;padding:10px 12px;background:var(--tint);color:var(--ink);font-size:14px}
+#driveStatus{margin-top:10px;line-height:1.6;overflow-wrap:anywhere}
+#driveStatus[data-error=true]{color:var(--red);background:var(--soft)}
+#recordDrive .icon{width:19px;height:19px}
+@media(max-width:760px){
+ #deck .deckhead{flex-wrap:wrap;gap:9px}
+ #deck .deckhead>div:first-child{flex:1 1 100%}
+ #deck .loaders{width:100%;flex-wrap:wrap;gap:7px}
+ #deck .loaders .btn{padding:9px 12px}
+}
+@media(max-width:460px){
+ #deck .loaders{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px}
+ #deck .loaders .pair:has(#recordDrive){grid-column:span 1}
+ #deck .loaders .btn{width:100%;padding-inline:7px;font-size:13px;gap:4px}
+ #deck .loaders .icon{display:none}
+ #deck .loaders:has(#libraryPair[hidden]){grid-template-columns:1fr 1fr}
+}
+@media(max-width:354px){
+ #deck .loaders .btn{font-size:12px;padding-inline:3px}
+}
+
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.2 2.5Q12 12.3 12 14m0 2.8v.2"/></symbol>
+<symbol id="driveGlyph" viewBox="0 0 24 24"><path d="M7 18H6a4.6 4.6 0 0 1-.6-9.16 6.65 6.65 0 0 1 12.84.2A4.5 4.5 0 1 1 18 18h-1M12 10v11m-4-4 4 4 4-4"/></symbol>
 <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1M3 18l2-7h17l-2 7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
@@ -866,9 +903,10 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 </main>
 <main id="deck" hidden>
 <div class="deckhead row between">
-  <div><h1>黑膠播放器</h1><p id="recordRoot">選擇音樂資料夾，建立本機歌單。</p></div>
+  <div><h1>黑膠播放器</h1><p id="recordRoot">選擇本機音樂或連結 Google Drive 資料夾。</p></div>
   <div class="loaders row">
     <div class="pair"><button class="btn secondary" id="recordFiles">選擇歌曲</button></div>
+    <div class="pair"><button type="button" class="btn secondary" id="recordDrive" aria-haspopup="dialog" aria-controls="driveDialog"><svg class="icon" aria-hidden="true"><use href="#driveGlyph"/></svg>Google 資料夾</button></div>
     <div class="pair" id="libraryPair"><button class="btn" id="recordFolder"><svg class="icon"><use href="#folder"/></svg>指定資料夾</button></div>
   </div>
   <input type="file" multiple webkitdirectory hidden id="recordTree">
@@ -934,7 +972,7 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 </div></aside>
 </div>
 </main>
-<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.4.1</small></footer>
+<footer class="row between"><div class="row"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg>所有轉換都在你的裝置上完成，檔案不會上傳。</div><small>Wavely 6.5</small></footer>
 <dialog id="paletteDialog" aria-labelledby="paletteTitle"><div class="dialoghead row between"><h2 id="paletteTitle">介面配色</h2><button class="square close" aria-label="關閉配色選單"><svg class="icon"><use href="#cross"/></svg></button></div><div class="dialogbody"><div class="schemeGrid" role="group" aria-label="配色方案"><button class="scheme" data-scheme="iris" aria-pressed="false"><span class="chips" style="--c1:#242039;--c2:#6245df;--c3:#baa9ff"></span>鳶尾紫<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="ocean" aria-pressed="false"><span class="chips" style="--c1:#12293f;--c2:#1463c4;--c3:#8dc7ff"></span>深海藍<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="pine" aria-pressed="false"><span class="chips" style="--c1:#102e29;--c2:#097059;--c3:#80ddbb"></span>松針綠<svg class="icon"><use href="#check"/></svg></button>
@@ -942,6 +980,39 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 <button class="scheme" data-scheme="rose" aria-pressed="false"><span class="chips" style="--c1:#361a29;--c2:#ba305d;--c3:#ffacc5"></span>玫瑰紅<svg class="icon"><use href="#check"/></svg></button>
 <button class="scheme" data-scheme="slate" aria-pressed="false"><span class="chips" style="--c1:#1e242d;--c2:#46566a;--c3:#cfdae8"></span>石墨灰<svg class="icon"><use href="#check"/></svg></button>
 </div><p>點選即可預覽。深淺模式會沿用你選的配色。</p></div><div class="dialogfoot"><button class="btn close">完成</button></div></dialog>
+<dialog id="driveDialog" aria-labelledby="driveHeading">
+  <div class="dialoghead row between">
+    <h2 id="driveHeading"><svg class="icon" aria-hidden="true"><use href="#driveGlyph"/></svg>Google 資料夾</h2>
+    <button class="square close" aria-label="關閉 Google 資料夾"><svg class="icon"><use href="#cross"/></svg></button>
+  </div>
+  <div class="dialogbody">
+    <form id="driveForm" autocomplete="off">
+      <label for="driveLink">Google Drive 資料夾分享連結</label>
+      <input id="driveLink" type="url" inputmode="url" placeholder="https://drive.google.com/drive/folders/…" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus aria-describedby="driveHelp">
+      <p id="driveHelp">支援「知道連結的任何人」可檢視且可下載的音樂。請只使用你有權存取的分享連結。</p>
+      <div class="row between" id="driveKeyReady" hidden><span>本頁已設定 API 金鑰</span><button id="driveChange" class="plain" type="button">更換金鑰</button></div>
+      <div id="driveConfig">
+        <label for="driveKey">Google Drive API 金鑰</label>
+        <input id="driveKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="貼上自己的 API 金鑰" aria-describedby="driveKeyHint" required>
+        <p id="driveKeyHint">只在本頁暫用。清空歌單或關閉網頁就會移除金鑰。</p>
+        <details><summary>第一次使用，如何取得金鑰？</summary>
+          <ol>
+            <li>登入 <a target="_blank" rel="noopener noreferrer" href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Cloud</a>，建立或選擇專案，啟用 Google Drive API。</li>
+            <li>到同一專案的<a target="_blank" rel="noopener noreferrer" href="https://console.cloud.google.com/apis/credentials">憑證頁面</a>，選「建立憑證」→「API 金鑰」。</li>
+            <li>將 API 限制設為僅允許 Google Drive API，儲存後把金鑰貼到上方。請勿貼入密碼或分享金鑰。</li>
+          </ol>
+          <p>若金鑰已限制網站來源，本機 HTML 可能無法使用。私人資料夾可透過已同步的 Google Drive，在播放器按「指定資料夾」選取。</p>
+        </details>
+      </div>
+      <label class="check"><input id="driveRecursive" type="checkbox" checked>包含子資料夾</label>
+      <label class="check"><input id="driveTags" type="checkbox" checked>預先讀取曲名與歌手</label>
+      <p>成功後會取代目前歌單。預讀會使用少量網路流量，播放時才載入整首歌。連線只向 Google 讀取資料。</p>
+      <div id="driveStatus" role="status" aria-live="polite" hidden></div>
+    </form>
+  </div>
+  <div class="dialogfoot"><button type="button" class="btn secondary close" id="driveCancel">取消</button><button type="submit" form="driveForm" class="btn" id="driveConnect">載入歌單</button></div>
+</dialog>
+
 <dialog id="manual" aria-labelledby="manualTitle">
 <div class="dialoghead row between"><h2 id="manualTitle">詳細使用說明</h2><button class="square close" aria-label="關閉說明"><svg class="icon"><use href="#cross"/></svg></button></div>
 <div class="dialogbody">
@@ -976,6 +1047,7 @@ dialog summary:hover,dialog a,.infoLine summary,#stats,#stats[aria-expanded=true
 <details><summary>08　黑膠播放器與歌單</summary><p>按「播放器模式」→「指定資料夾」→ 點一首歌。程式會包含子資料夾，依檔名自然排序。可直接選擇多個檔案。若手機沒有資料夾選取功能，請改按「選擇歌曲」。歌單支援 NCM、FLAC、MP3 和未加密的 ALAC 編碼 M4A。播放前請先將 ZIP 解壓縮。</p>
 <p>由左到右依序為隨機播放、上一首、播放或暫停、下一首和循環。按循環可切換整份歌單循環、單曲循環及關閉。按時間軸可快轉。切回轉檔頁時，音樂會繼續播放，歌單及進度都會保留。關閉網頁後需要重新指定資料夾。</p>
 <p>加入歌單後會自動讀取曲名和歌手，缺少標籤時顯示原檔名。搜尋會隨讀取結果更新。播放歌曲時才會載入封面。滑鼠停在過長的歌名上可捲動查看完整文字。NCM、ALAC 需要時間解碼。手機若要求手勢授權，載入後再按一次播放。行動系統可能暫停背景播放，或限制音量調整。</p></details>
+<details><summary>如何連結 Google Drive 資料夾？</summary><p>按「Google 資料夾」，貼上 Google Drive 的資料夾分享連結。第一次請依視窗說明設定自己的 Google Drive API 金鑰，再按「載入歌單」。僅支援知道連結即可查看和下載的檔案，不會登入帳號或修改分享權限。若資料夾設為私人，請改從電腦上已同步的 Google Drive 選取本機資料夾。</p><p>載入會讀取資料夾和子資料夾清單，略過捷徑和不支援的檔案。預讀標籤會向 Google 請求部分音訊資料，若想節省流量可取消勾選，播放前會先顯示檔名。點歌後須等該曲下載完成。資料夾內容變動時請重新貼上連結。清空歌單或切換至本機歌單即可中止連線並移除金鑰。</p></details>
 <details><summary>轉檔時如何繼續聽音樂？</summary>
 <p>回到轉檔頁，左上方的迷你播放器會接手同一首歌。按上一首、播放或暫停、下一首即可控制歌單。拖曳下方的細滑桿可跳到其他位置。按喇叭調整音量，按封面或歌名可開啟完整播放器。若歌單是空的，按播放鍵即可直接選歌。</p>
 <p>迷你播放器的頻譜由低頻排到高頻，下方顯示目前播放位置的音訊碼率（kbps）。進入黑膠播放器，展開「詳細資訊」可查看頻率和分貝讀值。</p>
@@ -2363,7 +2435,7 @@ let previousTheme='auto';
 try{previousTheme=localStorage.getItem('wavely-appearance')||'auto'}catch{}
 appearance(previousTheme);
 for(const b of $('theme').querySelectorAll('button'))b.onclick=()=>appearance(b.dataset.theme);
-for(const dialog of [$('manual'),$('lightbox'),$('paletteDialog')]){
+for(const dialog of [$('manual'),$('lightbox'),$('paletteDialog'),$('driveDialog')]){
   for(const b of dialog.querySelectorAll('.close'))b.onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{if(e.target===dialog){
     const r=dialog.getBoundingClientRect();
@@ -3242,6 +3314,7 @@ $('seek').oninput=()=>{
   if(Number.isFinite(turn.duration)){turn.currentTime=+$('seek').value;timeline();refreshMeter()}
 };
 function unloadRecord(){
+  driveSong?.abort();driveSong=null;
   resetDisc();
   turnId++;loadingRecord=false;currentBlob=trackMeta=tableNow=null;indexing=indexError=false;
   turn.pause();turn.removeAttribute('src');turn.load();
@@ -3306,6 +3379,173 @@ window.addEventListener('resize',clearScrolls);
 motionOff?.addEventListener?.('change',clearScrolls);
 
 
+// Drive links are parsed locally. All requests use the fixed Google API endpoint.
+const driveMime='application/vnd.google-apps.folder';
+let driveListing=null,driveSession=null,driveSong=null;
+const driveId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,256}$/.test(x);
+function driveLocation(text){
+  const invalid='請貼上 Google Drive 資料夾的完整分享連結。';
+  let u;
+  try{u=new URL(text.trim())}catch{throw Error(invalid)}
+  if(u.origin!=='https://drive.google.com'||u.username||u.password)throw Error(invalid);
+  const m=u.pathname.match(/^\/(?:drive\/(?:u\/\d+\/)?(?:mobile\/)?folders|folders)\/([A-Za-z0-9_-]+)\/?$/);
+  const id=m?m[1]:/^\/(?:open|folderview)\/?$/.test(u.pathname)?u.searchParams.get('id'):null;
+  const resourceKey=u.searchParams.get('resourcekey')||u.searchParams.get('resourceKey')||'';
+  if(!driveId(id)||(resourceKey&&!driveId(resourceKey)))throw Error(invalid);
+  return {id,resourceKey};
+}
+function driveMessage(message,error=false){
+  const el=$('driveStatus');el.hidden=!message;el.dataset.error=String(error);el.textContent=message;
+  if(message)el.scrollIntoView?.({block:'nearest'});
+}
+function driveBusy(value){
+  for(const id of ['driveLink','driveChange','driveRecursive','driveTags','driveConnect'])$(id).disabled=value;
+  $('driveKey').disabled=value||$('driveConfig').hidden;
+  $('driveForm').setAttribute('aria-busy',String(value));
+  $('driveConnect').textContent=value?'讀取中…':'載入歌單';
+  $('driveCancel').textContent=value?'停止讀取':'取消';
+}
+function driveSetup(reuse){
+  $('driveKeyReady').hidden=!reuse;$('driveConfig').hidden=reuse;
+  $('driveKey').disabled=reuse;$('driveKey').value='';
+}
+function stopListing(){
+  driveListing?.abort();driveListing=null;
+  $('driveKey').value='';$('driveLink').value='';driveBusy(false);driveMessage('');
+}
+async function driveError(res){
+  let info;
+  try{info=(await res.json()).error}catch{}
+  const reason=info?.errors?.[0]?.reason||'',code=info?.details?.[0]?.reason||'';
+  if(res.status===429||/quota|rateLimit/i.test(reason))return 'Google Drive 讀取次數已達上限，請稍後再試。';
+  if(code==='SERVICE_DISABLED'||reason==='accessNotConfigured')return '請先在這把金鑰的專案啟用 Google Drive API。';
+  if(code.startsWith('API_KEY')||res.status===400)return '請檢查 API 金鑰是否有效，以及是否允許 Google Drive API 和本頁來源。';
+  if(res.status===404||res.status===401)return '無法存取。請確認連結完整，且知道連結的任何人都能檢視。';
+  if(res.status===403)return '讀取遭拒。請檢查分享及下載權限、金鑰限制與 Drive 配額。';
+  return 'Google Drive 暫時無法讀取（'+res.status+'），請稍後重試。';
+}
+async function driveRequest(session,ref,params,signal,range){
+  const list=!!params.q,media=params.alt==='media';
+  if(!driveId(ref.id))throw Error('Google Drive 項目無效。');
+  const endpoint='https://www.googleapis.com/drive/v3/files'+(list?'':'/'+ref.id);
+  const url=endpoint+'?'+new URLSearchParams({...params,supportsAllDrives:'true'});
+  const headers={'X-Goog-Api-Key':session.key};
+  if(driveId(ref.resourceKey))headers['X-Goog-Drive-Resource-Keys']=ref.id+'/'+ref.resourceKey;
+  if(range)headers.Range='bytes='+range[0]+'-'+(range[1]-1);
+  const controller=new AbortController(),cancel=()=>controller.abort();
+  if(signal.aborted)throw new DOMException('取消','AbortError');
+  signal.addEventListener('abort',cancel,{once:true});
+  const timer=setTimeout(cancel,media&&!range?300000:30000);
+  try{
+    const res=await fetch(url,{signal:controller.signal,headers,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    if(!res.ok)throw Error(await driveError(res));
+    if(!media)return await res.json();
+    if(range){
+      if(res.status!==206){cancel();throw Error('不支援分段預讀。')}
+      const bytes=await res.arrayBuffer();
+      if(bytes.byteLength!==range[1]-range[0])throw Error('預讀不完整。');
+      return bytes;
+    }
+    const blob=await res.blob();
+    if(!blob.size||ref.size&&blob.size!==ref.size)throw Error('歌曲大小已改變或下載不完整，請重新載入資料夾。');
+    return new File([blob],ref.name,{type:blob.type});
+  }catch(e){
+    if(signal.aborted)throw new DOMException('取消','AbortError');
+    if(e.name==='AbortError')throw Error('Google Drive 連線逾時，請重試。');
+    if(e instanceof TypeError||e instanceof SyntaxError)throw Error('無法連線至 Google Drive，請檢查網路或瀏覽器的連線限制。');
+    throw e;
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',cancel)}
+}
+const driveName=name=>String(name||'').replace(/[/\\]/g,'／');
+async function driveList(session,link,recursive){
+  const signal=session.controller.signal;
+  const root=await driveRequest(session,link,{fields:'id,name,mimeType,resourceKey'},signal);
+  if(root.mimeType!==driveMime)throw Error('這是單一檔案，請改貼資料夾的分享連結。');
+  const rootName=driveName(root.name)||'音樂';
+  const queue=[{...link,resourceKey:root.resourceKey||link.resourceKey,path:rootName}],seen=new Set([link.id]),tracks=[];
+  for(let i=0;i<queue.length;i++){
+    const folder=queue[i],pages=new Set();
+    let token='';
+    do{
+      driveMessage('正在讀取第 '+(i+1)+' 個資料夾，已找到 '+tracks.length+' 首歌…');
+      const params={q:"'"+folder.id+"' in parents and trashed = false",pageSize:'1000',includeItemsFromAllDrives:'true',fields:'nextPageToken,incompleteSearch,files(id,name,mimeType,size,resourceKey,capabilities(canDownload))'};
+      if(token)params.pageToken=token;
+      const page=await driveRequest(session,folder,params,signal);
+      if(page.incompleteSearch)throw Error('Google Drive 未回傳完整清單，請改貼較小的子資料夾連結。');
+      for(const f of page.files||[]){
+        if(!driveId(f.id)||!f.name||seen.has(f.id))continue;
+        seen.add(f.id);
+        const name=driveName(f.name),path=folder.path+'/'+name;
+        if(name==='__MACOSX'||name.startsWith('._'))continue;
+        const ref={id:f.id,resourceKey:f.resourceKey||'',path};
+        if(f.mimeType===driveMime){if(recursive)queue.push(ref);continue}
+        if(!audioPath(name)||f.mimeType?.startsWith('application/vnd.google-apps.')||f.capabilities?.canDownload===false)continue;
+        const file={name,size:Number(f.size)||0,drive:ref};
+        tracks.push({file,path});
+      }
+      token=page.nextPageToken;
+      if(token&&pages.has(token))throw Error('清單分頁重複，請重新載入。');
+      pages.add(token);
+    }while(token);
+  }
+  if(!tracks.length)throw Error('資料夾中沒有可下載的 NCM、FLAC、MP3 或 M4A 歌曲。');
+  return tracks;
+}
+// Supply small, bounded byte ranges to the same tag reader as local files.
+// Cache only for one metadata scan, never for the lifetime of a playlist.
+function drivePreview(file,session){
+  const blocks=[];
+  let budget=196608;
+  return {name:file.name,size:file.size,slice(start,end){
+    return {async arrayBuffer(){
+      end=Math.min(end,file.size);
+      if(end<=start)throw Error('略過預讀');
+      const hit=blocks.find(b=>start>=b.start&&end<=b.end);
+      if(hit)return hit.data.slice(start-hit.start,end-hit.start);
+      const stop=Math.min(file.size,Math.max(end,start+32768));
+      if(blocks.length>=4||stop-start>budget)throw Error('播放時再讀取標籤');
+      budget-=stop-start;
+      const data=await driveRequest(session,file.drive,{alt:'media'},session.controller.signal,[start,stop]);
+      blocks.push({start,end:stop,data});
+      return data.slice(0,end-start);
+    }};
+  }};
+}
+async function driveDownload(file){
+  const controller=driveSong=new AbortController();
+  try{return await driveRequest(driveSession,{...file.drive,name:file.name,size:file.size},{alt:'media'},controller.signal)}
+  finally{if(controller===driveSong)driveSong=null}
+}
+$('recordDrive').onclick=()=>{
+  closeHint();stopListing();driveSetup(!!driveSession);
+  $('driveDialog').showModal();$('driveDialog').scrollTop=0;$('driveLink').focus();
+};
+$('driveDialog').onclose=stopListing;
+$('driveChange').onclick=()=>{driveSetup(false);$('driveKey').focus()};
+$('driveForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(driveListing)return;
+  const controller=new AbortController();
+  try{
+    const link=driveLocation($('driveLink').value);
+    const key=$('driveConfig').hidden?driveSession?.key:$('driveKey').value.trim();
+    if(!key||!/^AIza[0-9A-Za-z_-]{25,100}$/.test(key))throw Error('請填入有效的 Google Drive API 金鑰。');
+    const session={controller,key,tags:$('driveTags').checked};
+    driveListing=controller;driveBusy(true);driveMessage('正在連線至 Google Drive…');
+    const tracks=await driveList(session,link,$('driveRecursive').checked);
+    if(controller.signal.aborted||driveListing!==controller||!$('driveDialog').open)return;
+    driveListing=null;
+    if(loadRecords(tracks,session)===false)throw Error('沒有可加入的音樂。');
+    $('driveKey').value='';$('driveDialog').close();
+    toast('Google Drive 歌單已載入，共 '+records.length+' 首。');
+  }catch(err){
+    if(!controller.signal.aborted)driveMessage(err.message||'讀取失敗，請重新連線。',true);
+  }finally{
+    if(driveListing===controller)driveListing=null;
+    if(!driveListing)driveBusy(false);
+  }
+};
+
 let readingLabels=Promise.resolve();
 function songText(tags,key){return (tags?.[key]||[]).join(' / ').replace(/\0/g,'').trim()}
 function updateLabels(row,tags){
@@ -3338,7 +3578,9 @@ async function readPlaylistLabels(batch){
     while(current()&&next<batch.length){
       const item=batch[next++];
       try{
-        const data=await detect(item.file,true,current);
+        if(item.file.drive&&(!driveSession?.tags||item.playbackTags||item===records[atRecord]))continue;
+        const source=item.file.drive?drivePreview(item.file,driveSession):item.file;
+        const data=await detect(source,true,current);
         if(!current())return;
         if(!item.playbackTags)updateLabels(item,data.tags);
       }catch{ /* An unreadable tag should not hide the filename or stop the rest of the list. */ }
@@ -3359,9 +3601,11 @@ function filterSongs(){
   $('deckEmpty').textContent=records.length?'找不到符合的歌曲。':'指定資料夾或選擇歌曲後，歌單會出現在這裡。';
 }
 $('trackQuery').oninput=filterSongs;
-function loadRecords(inputs){
+function loadRecords(inputs,session=null){
   const picked=Array.from(inputs).map(x=>({file:x.file||x,path:x.path||x.webkitRelativePath||x.name})).filter(x=>audioPath(x.file.name)&&!/(^|\/)(__MACOSX\/|\._)/i.test(x.path)).sort((a,b)=>a.path.localeCompare(b.path,'zh-TW',{numeric:true}));
   if(!picked.length&&inputs.length){deckMessage('找不到支援的音樂，請選 NCM、FLAC、MP3 或 ALAC 的 M4A。');return false}
+  if(driveListing){stopListing();$('driveDialog').close()}
+  driveSession?.controller.abort();driveSession=session;
   clearScrolls();unloadRecord();atRecord=-1;records=[];past=[];shuffleBag=[];cycleStarted=false;$('trackQuery').value='';
   const fragment=document.createDocumentFragment();
   for(const {file,path} of picked){
@@ -3376,7 +3620,7 @@ function loadRecords(inputs){
   }
   $('tracks').replaceChildren(fragment);$('tracks').scrollTop=0;filterSongs();
   const root=picked[0]?.path.split('/')||[];
-  $('recordRoot').textContent=records.length?(root.length>1?root[0]:'本機音樂')+' · '+records.length+' 首':'選擇音樂資料夾，建立本機歌單。';
+  $('recordRoot').textContent=records.length?(session?'Google Drive · ':'')+(root.length>1?root[0]:'本機音樂')+' · '+records.length+' 首':'選擇本機音樂或連結 Google Drive 資料夾。';
   $('recordTitle').textContent=records.length?records[0].title.textContent:'尚未載入歌曲';
   $('recordArtist').textContent=records.length?'按播放開始，或點選歌單中的歌曲。':'NCM · FLAC · MP3 · ALAC';
   for(const id of ['prev','next','togglePlay','forget'])$(id).disabled=!records.length;
@@ -3409,14 +3653,15 @@ async function playRecord(index,remember=true){
     records[atRecord].button.removeAttribute('aria-current');
   }
   clearScrolls();unloadRecord();const id=turnId;atRecord=index;loadingRecord=true;
-  const item=records[index],file=item.file;
+  const item=records[index];let file=item.file;
   const guard=()=>check(id===turnId,'已切換歌曲');
   item.button.setAttribute('aria-current','true');
   $('togglePlay').innerHTML=icon('pause');$('togglePlay').setAttribute('aria-label','停止載入');
   const list=$('tracks'),y=item.row.offsetTop;
   if(!item.row.hidden&&(y<list.scrollTop||y+item.row.offsetHeight>list.scrollTop+list.clientHeight))list.scrollTop=Math.max(0,y-list.clientHeight*.4);
-  $('recordTitle').textContent=item.title.textContent;$('recordArtist').textContent='讀取中…';deckMessage('正在準備歌曲…');
+  $('recordTitle').textContent=item.title.textContent;$('recordArtist').textContent='讀取中…';deckMessage(file.drive?'正在從 Google Drive 載入歌曲…':'正在準備歌曲…');
   try{
+    if(file.drive){file=await driveDownload(file);guard()}
     const input=await detect(file,false,()=>id===turnId,true);guard();
     if(input.frameTable)tableNow=input.frameTable;
     const m=summarize(input,file);
